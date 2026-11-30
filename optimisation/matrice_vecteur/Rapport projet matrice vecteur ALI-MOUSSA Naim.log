@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.4.28)  27 NOV 2026 20:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.4.28)  30 NOV 2026 13:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -166,23 +166,20 @@ Underfull \hbox (badness 10000) in paragraph at lines 63--66
 
  []
 
-<courbe02_tab_1D.png, id=31, 481.8pt x 361.35pt>
+
+
+[6]
+<courbe02_tab_1D.png, id=34, 481.8pt x 361.35pt>
 File: courbe02_tab_1D.png Graphic file (type png)
 <use courbe02_tab_1D.png>
 Package pdftex.def Info: courbe02_tab_1D.png  used on input line 69.
 (pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
 
 Overfull \hbox (1.30798pt too wide) in paragraph at lines 74--77
 []\T1/cmr/m/n/10 On con-state glob-ale-ment la même hiérar-chie en-tre les opér
 a-tions, sauf qu'avec
  []
 
-
-
-[6]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 79.
 
@@ -214,8 +211,34 @@ Package pdftex.def Info: courbefast_tab1D.png  used on input line 93.
 [8 <./courbefast_tab1D.png (PNG copy)>]
 
 [9]
+Overfull \hbox (21.88263pt too wide) in paragraph at lines 115--118
+\T1/cmr/m/n/10 faisons la même étude ex-péri-men-tale pour un tableau à deux di
+-men-sions (\T1/cmtt/m/n/10 int64_t**\T1/cmr/m/n/10 ).
+ []
 
-[10] (Rapport projet matrice vecteur ALI-MOUSSA Naim.aux)
+
+Overfull \hbox (11.52405pt too wide) in paragraph at lines 115--118
+\T1/cmr/m/n/10 Les mesures ont été ef-fec-tuées avec les fonc-tions \T1/cmtt/m/
+n/10 mesure_mat_vec\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 mesure_vec_mat
+ []
+
+<courbe0_tab_2D.png, id=47, 481.8pt x 361.35pt>
+File: courbe0_tab_2D.png Graphic file (type png)
+<use courbe0_tab_2D.png>
+Package pdftex.def Info: courbe0_tab_2D.png  used on input line 121.
+(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
+
+
+[10 <./courbe0_tab_2D.png (PNG copy)>]
+<courbe02_tab_2D.png, id=51, 481.8pt x 361.35pt>
+File: courbe02_tab_2D.png Graphic file (type png)
+<use courbe02_tab_2D.png>
+Package pdftex.def Info: courbe02_tab_2D.png  used on input line 138.
+(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
+
+
+[11 <./courbe02_tab_2D.png (PNG copy)>]
+(Rapport projet matrice vecteur ALI-MOUSSA Naim.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-03-26>
@@ -226,13 +249,13 @@ LaTeX Warning: There were multiply-defined labels.
 
  ) 
 Here is how much of TeX's memory you used:
- 1661 strings out of 469959
- 26945 string characters out of 5469834
- 434121 words of memory out of 5000000
- 28468 multiletter control sequences out of 15000+600000
+ 1676 strings out of 469959
+ 27315 string characters out of 5469834
+ 433121 words of memory out of 5000000
+ 28483 multiletter control sequences out of 15000+600000
  636986 words of font info for 60 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,7n,65p,1160b,234s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,7n,65p,1160b,247s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi
 1000.pk> <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
 0\tcrm1000.pk> <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
@@ -249,10 +272,10 @@ s/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb>
 <C:/Users/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
 r7.pfb><C:/Users/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
 s/cm/cmsy10.pfb>
-Output written on "Rapport projet matrice vecteur ALI-MOUSSA Naim.pdf" (10 page
-s, 266600 bytes).
+Output written on "Rapport projet matrice vecteur ALI-MOUSSA Naim.pdf" (11 page
+s, 352769 bytes).
 PDF statistics:
- 359 PDF objects out of 1000 (max. 8388607)
+ 374 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 16 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 26 words of extra memory for PDF output out of 10000 (max. 10000000)
 

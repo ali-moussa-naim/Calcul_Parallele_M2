@@ -4,7 +4,7 @@
 \usepackage{graphicx}
 \usepackage{float}
 
-\title{Rapport projet Calcul Parallèle}
+\title{Rapport projet Calcul Parallèle M2}
 \author{Naïm ALI-MOUSSA}
 \date{}
 
@@ -42,7 +42,7 @@ La première méthode implémentée a été de créer des matrices à 1 seule di
     \label{fig:courbe_1d}
 \end{figure}
 
-Les mesures du nombre de cycles CPU ont été effectuées avec les fonctions \texttt{mesure\_vec\_mat}, \texttt{mesure\_mat\_vec} et \texttt{mesure\_mat\_mat}, en faisant varier la constante $N$ de $2^1$ à $2^7$ (en multipliant $N$ par $2$ à chaque étape).
+Les mesures du nombre de cycles CPU ont été effectuées avec les fonctions \texttt{mesure\_vec\_mat}, \texttt{mesure\_mat\_vec} et \texttt{mesure\_mat\_mat}, en faisant varier la constante $N$ de $2^1$ à $2^7$ (en multipliant $N$ par $2$ à chaque étape), ses fonctions sont consultables dans le fichier \textit{mesure.h}. On gardera cet intervalle pour la variable N, qui permet de réaliser des courbes en un temps raisonnable et qui offre la possibilité de comprendre les causes à effet.\\
 À première vue, l'opération \textit{Matrice $\times$ Matrice} est beaucoup plus coûteuse en cycles CPU que les deux autres. Ce résultat est tout à fait cohérent avec la complexité algorithmique et le volume de données manipulé :
 \begin{itemize}
     \item \textbf{Complexité temporelle :} Le produit matriciel repose sur trois boucles imbriquées ($i$, $j$ et $k$, où $i$ parcourt les lignes de la matrice de gauche, $j$ les colonnes de la matrice de droite et $k$ l'indice commun), ce qui donne une complexité en $O(N^3)$. À l'inverse, les produits \textit{Matrice $\times$ Vecteur} et \textit{Vecteur $\times$ Matrice} ne nécessitent que deux boucles imbriquées, soit une complexité quadratique en $O(N^2)$ (parce que les matrices et vecteurs partageant la même dimension $N$).
@@ -104,8 +104,41 @@ D'après le manuel de \texttt{gcc} (\texttt{man gcc}), \texttt{-Ofast} active l'
     \item \textbf{Surcoût de réduction horizontale pour \textit{Matrice $\times$ Vecteur} :} Bien que le produit scalaire de chaque ligne soit également vectorisé dans un registre AVX2, le compilateur doit effectuer une somme horizontale des $4$ voies du registre à la fin de chaque ligne $i$ pour produire l'unique scalaire \texttt{res[i]}. Ces instructions supplémentaires de réduction pénalisent légèrement l'opération face à \textit{Vecteur $\times$ Matrice}.
 \end{itemize}
 
+En conclusion, l'étude du tableau contigu à une dimension (\texttt{int64\_t*}) met en évidence une inversion nette des performances entre les deux produits selon la manière dont le code est compilé. Pour cette représentation mémoire, le choix de l'opération à privilégier dépend donc directement du niveau d'optimisation visé :
+\begin{itemize}
+    \item \textbf{Sans vectorisation agressive (\texttt{-O0} à partir de $N=128$, et surtout \texttt{-O2}) :} il est préférable d'utiliser \textit{Matrice $\times$ Vecteur}, dont le parcours séquentiel ligne par ligne (\textit{stride} de $1$) exploite pleinement les lignes de cache de $64$~octets.
+    \item \textbf{Avec auto-vectorisation agressive (\texttt{-Ofast}) :} l'ordre s'inverse et il devient plus avantageux de privilégier \textit{Vecteur $\times$ Matrice}, car le compilateur peut réorganiser les boucles et vectoriser directement les calculs via les registres AVX2 sans le surcoût d'une réduction horizontale.
+\end{itemize}
+
 \newpage
 \subsection{Tableau à 2 dimensions}
+Après avoir observé les différents résultats pour un tableau à une dimension, faisons la même étude expérimentale pour un tableau à deux dimensions (\texttt{int64\_t**}). La représentation des matrices avec ce type diffère : l'utilisation d'un double pointeur se rapproche davantage de la formulation mathématique d'une matrice à $N$ lignes et $N$ colonnes, contrairement à un tableau linéaire unique. En mémoire, comme on peut le consulter dans mon code d'initialisation, la matrice est structurée comme un tableau principal de $N$ pointeurs (\texttt{int64\_t*}), où chaque pointeur référence un tableau alloué dynamiquement représentant une ligne de la matrice.\\
+Les mesures ont été effectuées avec les fonctions \texttt{mesure\_mat\_vec}, \texttt{mesure\_vec\_mat} et \texttt{mesure\_mat\_mat} (consultables dans le fichier \texttt{mesure.h}), en faisant varier la valeur de $N$ dans le même intervalle et selon le même protocole.\\
+Voici la première courbe mesurant le nombre de cycles CPU pour les trois opérations sans optimisation (\texttt{-O0}).
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{courbe0_tab_2D.png}
+    \caption{Comparaison du nombre de cycles CPU pour les trois opérations (tableau 2D) sans optimisation \texttt{-O0}.}
+    \label{fig:courbe_2d}
+\end{figure}
+
+Les premières observations sont identiques au cas précédent : l'opération \textit{Matrice $\times$ Matrice} demande beaucoup plus de cycles CPU que les deux autres. Bien que le type de représentation des matrices change, le nombre de valeurs manipulées en mémoire et les complexités algorithmiques ($O(N^3)$ contre $O(N^2)$) restent inchangés.\\
+On constate également que \textit{Matrice $\times$ Vecteur} est légèrement plus lent que \textit{Vecteur $\times$ Matrice} pour $N \le 64$, puis que la tendance s'inverse à partir de $N = 128$. Les arguments expliquant ce phénomène sont identiques à ceux de la représentation 1D, complétés par deux justifications supplémentaires propres au type \texttt{int64\_t**} :
+
+\begin{itemize}
+    \item \textbf{Conservation de la contiguïté intra-ligne et saturation du cache L1 :} Chaque ligne \texttt{mat[i]} étant allouée comme un bloc contigu de $N$ entiers, \textit{Matrice $\times$ Vecteur} parcourt toujours des données adjacentes en mémoire et exploite pleinement les lignes de cache de $64$~octets lorsque la matrice dépasse la capacité du cache L1 à $N = 128$ ($128$~Ko).
+    \item \textbf{Double indirection et non-contiguïté entre les lignes :} Contrairement au tableau 1D, chaque accès \texttt{mat[i][j]} nécessite deux lectures mémoire successives (récupération de l'adresse de la ligne \texttt{mat[i]}, puis accès à l'élément \texttt{[j]}). De plus, les lignes étant allouées séparément sur le tas via \texttt{malloc}, elles ne sont plus garanties d'être contiguës entre elles : dans \textit{Vecteur $\times$ Matrice}, le parcours colonne par colonne oblige le processeur à sauter d'un bloc alloué à un autre, ce qui dégrade davantage la localité spatiale et pénalise l'opération dès que le cache L1 est saturé.
+\end{itemize}
+
+Ensuite observons un autre graphique avec une optimisation.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{courbe02_tab_2D.png}
+    \caption{Comparaison du nombre de cycles CPU pour les trois opérations (tableau 2D) avec optimisation \texttt{-O2}.}
+    \label{fig:courbe_2d}
+\end{figure}
 
 
 \end{document}

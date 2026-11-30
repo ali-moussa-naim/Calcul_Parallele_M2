@@ -3,6 +3,7 @@
 
 #include "global.h"
 
-void tracer_courbe_tab();
+void tracer_courbe_tab1D();
+void tracer_courbe_tab2D();
 
 #endif
