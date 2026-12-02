@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.4.28)  30 NOV 2026 13:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.4.28)  30 NOV 2026 20:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -78,6 +78,9 @@ LaTeX Warning: Label `fig:courbe_1d' multiply defined.
 
 
 LaTeX Warning: Label `fig:courbe_1d' multiply defined.
+
+
+LaTeX Warning: Label `fig:courbe_2d' multiply defined.
 
 )
 \openout1 = `"Rapport projet matrice vecteur ALI-MOUSSA Naim.aux"'.
@@ -235,9 +238,20 @@ File: courbe02_tab_2D.png Graphic file (type png)
 <use courbe02_tab_2D.png>
 Package pdftex.def Info: courbe02_tab_2D.png  used on input line 138.
 (pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
+<courbefast_tab_2D.png, id=52, 481.8pt x 361.35pt>
+File: courbefast_tab_2D.png Graphic file (type png)
+<use courbefast_tab_2D.png>
+Package pdftex.def Info: courbefast_tab_2D.png  used on input line 148.
+(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
 
 
 [11 <./courbe02_tab_2D.png (PNG copy)>]
+
+[12 <./courbefast_tab_2D.png (PNG copy)>]
 (Rapport projet matrice vecteur ALI-MOUSSA Naim.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
@@ -249,10 +263,10 @@ LaTeX Warning: There were multiply-defined labels.
 
  ) 
 Here is how much of TeX's memory you used:
- 1676 strings out of 469959
- 27315 string characters out of 5469834
+ 1683 strings out of 469959
+ 27510 string characters out of 5469834
  433121 words of memory out of 5000000
- 28483 multiletter control sequences out of 15000+600000
+ 28490 multiletter control sequences out of 15000+600000
  636986 words of font info for 60 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  57i,7n,65p,1160b,247s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -272,10 +286,10 @@ s/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb>
 <C:/Users/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
 r7.pfb><C:/Users/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
 s/cm/cmsy10.pfb>
-Output written on "Rapport projet matrice vecteur ALI-MOUSSA Naim.pdf" (11 page
-s, 352769 bytes).
+Output written on "Rapport projet matrice vecteur ALI-MOUSSA Naim.pdf" (12 page
+s, 397183 bytes).
 PDF statistics:
- 374 PDF objects out of 1000 (max. 8388607)
+ 378 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 26 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 31 words of extra memory for PDF output out of 10000 (max. 10000000)
 

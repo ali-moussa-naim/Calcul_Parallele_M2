@@ -25,9 +25,9 @@ void tracer_courbe_tab1D()
 
     // Tracé des 3 courbes sur le même repère (séparées par des virgules)
     fprintf(f_plot,
-            "plot 'data.txt' using 1:2 title 'Vecteur * Matrice' with linespoints lc rgb 'red' lw 2 pt 7, "
-            "'data.txt' using 1:3 title 'Matrice * Vecteur' with linespoints lc rgb 'blue' lw 2 pt 5, "
-            "'data.txt' using 1:4 title 'Matrice * Matrice' with linespoints lc rgb 'green' lw 2 pt 9\n");
+            "plot 'data1D.txt' using 1:2 title 'Vecteur * Matrice' with linespoints lc rgb 'red' lw 2 pt 7, "
+            "'data1D.txt' using 1:3 title 'Matrice * Vecteur' with linespoints lc rgb 'blue' lw 2 pt 5, "
+            "'data1D.txt' using 1:4 title 'Matrice * Matrice' with linespoints lc rgb 'green' lw 2 pt 9\n");
 
     fclose(f_plot);
 

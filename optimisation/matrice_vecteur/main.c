@@ -141,7 +141,7 @@ int main()
 
     printf("Matrice * Matrice : %.2f cycles en moyenne\n", cycles_mat_mat_2);
 
-    /*
+    /**/
     // Affichage courbe tableau 1D : écriture des mesures dans data.txt puis tracé
     FILE* f_data1D = fopen("data1D.txt", "a");
     if (f_data1D == NULL)
@@ -154,8 +154,9 @@ int main()
         fclose(f_data1D);
         tracer_courbe_tab1D();
     }
-    */
+    
 
+    /*
     FILE* f_data2D = fopen("data2D.txt", "a");
     if (f_data2D == NULL)
     {
@@ -163,10 +164,11 @@ int main()
     }
     else
     {
-        fprintf(f_data2D, "%d\t%.2f\t%.2f\t%.2f\n", N, cycles_vec_mat, cycles_mat_vec, cycles_mat_mat);
+        fprintf(f_data2D, "%d\t%.2f\t%.2f\t%.2f\n", N, cycles_vec_mat_2, cycles_mat_vec_2, cycles_mat_mat_2);
         fclose(f_data2D);
         tracer_courbe_tab2D();
     }
+    */
 
     // Désallocation mémoire
     free(vecteur);
