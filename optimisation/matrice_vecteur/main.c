@@ -162,8 +162,8 @@ int main()
     double cycles_mat_mat_3 = mesure_mat_mat_3(m1, m2);
     printf("Matrice * Matrice : %.2f cycles en moyenne\n", cycles_mat_mat_3);
 
-    /*
-    // Affichage courbe tableau 1D : écriture des mesures dans data.txt puis tracé
+    
+    // Affichage courbe tableau 1D : écriture des mesures dans data1D.txt puis tracé
     FILE* f_data1D = fopen("data1D.txt", "a");
     if (f_data1D == NULL)
     {
@@ -176,7 +176,7 @@ int main()
         tracer_courbe_tab1D();
     }
     
-
+    // Affichage courbe tableau 2D: écriture des mesures dans data2D.txt puis tracé
     FILE* f_data2D = fopen("data2D.txt", "a");
     if (f_data2D == NULL)
     {
@@ -188,8 +188,8 @@ int main()
         fclose(f_data2D);
         tracer_courbe_tab2D();
     }
-        */
-
+        
+    // Affichage courbe tableau statique: écriture des mesures dans dataStat.txt puis tracé
     FILE* f_dataStat = fopen("dataStat.txt", "a");
     if (f_dataStat == NULL)
     {
@@ -197,7 +197,7 @@ int main()
     }
     else
     {
-        fprintf(f_dataStat, "%d\t%.2f\t%.2f\t%.2f\n", N, cycles_vec_mat_2, cycles_mat_vec_2, cycles_mat_mat_2);
+        fprintf(f_dataStat, "%d\t%.2f\t%.2f\t%.2f\n", N, cycles_vec_mat_3, cycles_mat_vec_3, cycles_mat_mat_3);
         fclose(f_dataStat);
         tracer_courbe_tabStat();
     }

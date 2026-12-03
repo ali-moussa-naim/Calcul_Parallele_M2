@@ -98,18 +98,20 @@ Observons maintenant l'impact d'une optimisation standard avec l'option \texttt{
         \toprule
         \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
         \midrule
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 1,00 \\
         4   & 1,00        & 1,00        & 90,00 \\
-        8   & 111,00      & 107,40      & 765,00 \\
-        16  & 360,00      & 450,00      & 5\,883,00 \\
-        32  & 1\,345,30   & 1\,775,33   & 41\,940,00 \\
-        64  & 5\,419,50   & 6\,802,50   & 350\,209,50 \\
-        128 & 22\,027,50  & 26\,532,00  & 2\,804\,734,50 \\
-        184 & 44\,226,00  & 55\,291,50  & 8\,041\,522,50 \\
-        256 & 107\,278,50 & 107\,266,50 & 26\,699\,260,50 \\
-        384 & 241\,714,50 & 246\,576,00 & 94\,269\,982,50 \\
+        8   & 90,00       & 45,00       & 719,83 \\
+        16  & 315,00      & 314,00      & 5\,272,37 \\
+        32  & 1\,349,77   & 1\,081,20   & 42\,175,50 \\
+        64  & 5\,460,00   & 3\,896,90   & 345\,331,50 \\
+        128 & 21\,709,50  & 14\,369,93  & 2\,785\,066,50 \\
+        184 & 43\,517,97  & 28\,372,50  & 7\,916\,014,50 \\
+        256 & 102\,258,00 & 56\,221,50  & 27\,487\,845,00 \\
         \bottomrule
     \end{tabular}
 \end{table}
+
 Avec l'option \texttt{-O2}, le nombre de cycles CPU chute drastiquement (environ $4$ à $5$ fois plus rapide qu'en \texttt{-O0}). On observe que pour les très petites tailles ($N \le 4$), le temps d'exécution devient quasi négligeable ($1$~cycle mesuré), tandis que pour $N \ge 16$, \textit{Vecteur $\times$ Matrice} s'avère plus rapide que \textit{Matrice $\times$ Vecteur} ($22\,053$~cycles contre $26\,997$~cycles à $N = 128$, et $42\,921$~cycles contre $55\,606$~cycles à $N = 184$).
 
 Cette évolution s'explique par l'action combinée du compilateur et de l'architecture matérielle :
@@ -135,15 +137,16 @@ Enfin, observons les performances obtenues avec le niveau d'optimisation maximal
         \toprule
         \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
         \midrule
-        4   & 1,00        & 1,00        & 72,00 \\
-        8   & 45,00       & 45,00       & 495,00 \\
-        16  & 227,93      & 225,00      & 3\,745,43 \\
-        32  & 1\,343,83   & 1\,100,70   & 41\,610,00 \\
-        64  & 5\,370,00   & 3\,781,47   & 349\,183,50 \\
-        128 & 21\,502,50  & 14\,624,97  & 3\,085\,281,00 \\
-        184 & 42\,172,50  & 28\,395,00  & 8\,064\,985,50 \\
-        256 & 105\,892,50 & 57\,015,00  & 29\,237\,758,50 \\
-        384 & 241\,011,00 & 138\,819,00 & 93\,677\,740,50 \\
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 1,00 \\
+        4   & 1,00        & 1,00        & 45,00 \\
+        8   & 45,00       & 45,00       & 450,00 \\
+        16  & 224,07      & 225,00      & 3\,404,93 \\
+        32  & 1\,328,47   & 1\,778,90   & 41\,930,97 \\
+        64  & 5\,384,97   & 6\,840,00   & 353\,881,50 \\
+        128 & 21\,775,47  & 26\,773,50  & 2\,810\,116,50 \\
+        184 & 42\,856,50  & 54\,678,00  & 7\,900\,075,50 \\
+        256 & 133\,318,50 & 179\,215,50 & 27\,227\,514,00 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -183,15 +186,16 @@ Les mesures ont été effectuées avec les fonctions \texttt{mesure\_mat\_vec}, 
         \toprule
         \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
         \midrule
-        1   & 1,00        & 1,00        & 42,00 \\
-        2   & 33,97       & 23,93       & 133,50 \\
-        4   & 90,00       & 90,00       & 720,00 \\
-        8   & 450,00      & 451,47      & 5\,209,50 \\
-        16  & 1\,610,67   & 1\,610,33   & 36\,807,00 \\
-        32  & 6\,335,70   & 6\,340,43   & 281\,109,00 \\
-        64  & 25\,811,93  & 25\,541,77  & 2\,265\,349,50 \\
-        128 & 97\,798,43  & 96\,632,97  & 17\,847\,234,00 \\
-        184 & 203\,407,50 & 200\,599,50 & 52\,787\,764,50 \\
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 26,80       & 28,23       & 89,00 \\
+        4   & 92,93       & 90,00       & 539,77 \\
+        8   & 461,70      & 457,10      & 4\,396,47 \\
+        16  & 1\,579,17   & 1\,555,37   & 32\,401,50 \\
+        32  & 5\,770,30   & 5\,755,30   & 234\,154,47 \\
+        64  & 23\,774,90  & 23\,519,97  & 1\,903\,278,00 \\
+        128 & 89\,787,00  & 89\,722,50  & 15\,211\,483,50 \\
+        184 & 183\,756,00 & 184\,722,00 & 43\,581\,651,00 \\
+        256 & 412\,087,50 & 360\,283,50 & 131\,299\,581,00 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -215,21 +219,22 @@ Observons ensuite le comportement du tableau 2D avec l'optimisation \texttt{-O2}
 
 \begin{table}[h!]
     \centering
-    \caption{Nombre moyen de cycles CPU mesurés pour la représentation \texttt{int64\_t**} avec l'option \texttt{-O2}.}
-    \label{tab:cycles_2d_2}
+    \caption{Nombre moyen de cycles CPU mesurés pour la représentation \texttt{int64\_t**} avec l'option \texttt{-O0}.}
+    \label{tab:cycles_2d_0}
     \begin{tabular}{rrrr}
         \toprule
         \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
         \midrule
-        4   & 1,00        & 1,00        & 135,00 \\
-        8   & 90,00       & 90,00       & 900,00 \\
-        16  & 450,00      & 450,00      & 6\,786,00 \\
-        32  & 1\,415,67   & 1\,755,00   & 46\,395,00 \\
-        64  & 5\,624,90   & 6\,862,50   & 368\,401,50 \\
-        128 & 24\,022,33  & 22\,269,00  & 3\,493\,153,50 \\
-        184 & 47\,286,00  & 43\,389,00  & 10\,403\,679,00 \\
-        256 & 117\,291,00 & 84\,427,50  & 30\,272\,323,50 \\
-        384 & 273\,918,00 & 194\,424,00 & 108\,248\,385,00 \\
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 2,47 \\
+        4   & 1,00        & 18,60       & 150,00 \\
+        8   & 90,00       & 90,00       & 823,50 \\
+        16  & 404,67      & 316,43      & 7\,206,00 \\
+        32  & 1\,400,87   & 1\,310,70   & 46\,119,00 \\
+        64  & 5\,591,93   & 5\,205,00   & 371\,800,50 \\
+        128 & 22\,726,40  & 21\,076,50  & 2\,890\,086,00 \\
+        184 & 46\,834,50  & 42\,148,50  & 8\,744\,394,00 \\
+        256 & 115\,950,00 & 83\,769,00  & 29\,904\,283,50 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -259,15 +264,16 @@ Enfin, observons le dernier graphique avec l'option \texttt{-Ofast} :
         \toprule
         \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
         \midrule
-        4   & 17,13       & 1,00        & 91,50 \\
-        8   & 89,00       & 45,00       & 741,00 \\
-        16  & 360,00      & 226,47      & 5\,344,50 \\
-        32  & 1\,411,17   & 1\,303,43   & 46\,194,00 \\
-        64  & 5\,602,47   & 4\,978,27   & 443\,508,00 \\
-        128 & 22\,906,33  & 21\,037,27  & 2\,950\,126,50 \\
-        184 & 47\,289,00  & 42\,669,00  & 8\,810\,827,50 \\
-        256 & 117\,445,50 & 84\,343,50  & 30\,065\,808,00 \\
-        384 & 278\,737,50 & 195\,436,50 & 107\,679\,546,00 \\
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 1,00 \\
+        4   & 1,00        & 1,00        & 118,50 \\
+        8   & 45,00       & 45,00       & 657,00 \\
+        16  & 315,00      & 224,90      & 4\,816,50 \\
+        32  & 1\,409,70   & 1\,727,43   & 58\,162,50 \\
+        64  & 5\,602,43   & 6\,846,00   & 367\,546,50 \\
+        128 & 23\,081,93  & 21\,220,50  & 2\,926\,140,00 \\
+        184 & 46\,873,50  & 42\,226,50  & 8\,920\,792,50 \\
+        256 & 117\,226,50 & 83\,002,50  & 29\,737\,327,50 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -282,5 +288,97 @@ En conclusion, bien que la représentation en tableau de pointeurs (\texttt{int6
 
 \newpage
 \subsection{Tableau à 2 dimensions statique}
+
+Le premier graphique sans optimisation
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{courbe0_tab_statique.png}
+    \caption{Comparaison du nombre de cycles CPU pour les trois opérations (tableau statique) sans optimisation \texttt{-O0}.}
+    \label{fig:courbe_statique_0}
+\end{figure}
+
+\begin{table}[h!]
+    \centering
+    \caption{Nombre moyen de cycles CPU mesurés pour la représentation \texttt{int64\_t[N][N]} avec l'option \texttt{-O0}.}
+    \label{tab:cycles_statique_0}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1,00        & 1,00        & 36,00 \\
+        2   & 41,13       & 38,27       & 133,50 \\
+        4   & 91,47       & 91,47       & 720,00 \\
+        8   & 452,93      & 450,00      & 5\,271,00 \\
+        16  & 1\,600,03   & 1\,594,13   & 38\,397,00 \\
+        32  & 6\,275,83   & 6\,233,80   & 278\,026,50 \\
+        64  & 25\,658,77  & 25\,333,17  & 2\,245\,506,00 \\
+        128 & 97\,093,47  & 95\,716,43  & 17\,579\,301,00 \\
+        184 & 200\,274,00 & 197\,640,00 & 53\,094\,085,50 \\
+        256 & 419\,935,50 & 383\,913,00 & 149\,629\,083,00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Le deuxième graphique avec une optimisation:
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{courbe02_tab_statique.png}
+    \caption{Comparaison du nombre de cycles CPU pour les trois opérations (tableau statique) sans optimisation \texttt{-O2}.}
+    \label{fig:courbe_statique_0}
+\end{figure}
+\begin{table}[h!]
+    \centering
+    \caption{Nombre moyen de cycles CPU mesurés pour la représentation \texttt{int64\_t[N][N]} avec l'option \texttt{-O2}.}
+    \label{tab:cycles_statique_2}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 1,00 \\
+        4   & 1,00        & 1,00        & 89,80 \\
+        8   & 45,00       & 89,00       & 630,00 \\
+        16  & 317,97      & 267,53      & 5\,578,07 \\
+        32  & 1\,722,70   & 1\,037,53   & 43\,793,70 \\
+        64  & 6\,785,60   & 3\,695,40   & 390\,014,67 \\
+        128 & 36\,763,10  & 26\,507,43  & 4\,595\,560,23 \\
+        184 & 54\,539,87  & 54\,086,20  & 10\,008\,320,57 \\
+        256 & 281\,170,20 & 105\,460,00 & 72\,360\,677,73 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Le troisième graphique avec une autre optimisation:
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{courbefast_tab_statique.png}
+    \caption{Comparaison du nombre de cycles CPU pour les trois opérations (tableau statique) sans optimisation \texttt{-Ofast}.}
+    \label{fig:courbe_statique_0}
+\end{figure}
+\begin{table}[h!]
+    \centering
+    \caption{Nombre moyen de cycles CPU mesurés pour la représentation \texttt{int64\_t[N][N]} avec l'option \texttt{-Ofast}.}
+    \label{tab:cycles_statique_fast}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 1,00 \\
+        4   & 1,00        & 1,00        & 44,63 \\
+        8   & 45,00       & 44,00       & 539,00 \\
+        16  & 225,00      & 180,00      & 3\,920,83 \\
+        32  & 1\,361,40   & 944,53      & 43\,252,07 \\
+        64  & 5\,863,27   & 3\,695,93   & 432\,476,80 \\
+        128 & 37\,536,97  & 14\,362,23  & 5\,482\,265,57 \\
+        184 & 48\,893,73  & 31\,771,07  & 8\,463\,713,73 \\
+        256 & 278\,599,10 & 55\,732,07  & 71\,755\,174,13 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
 
 \end{document}

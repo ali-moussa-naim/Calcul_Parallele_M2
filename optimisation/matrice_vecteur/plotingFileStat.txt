@@ -1,4 +1,4 @@
-set title 'Comparaison des cycles CPU (Tableau 2D, int64_t**)'
+set title 'Comparaison des cycles CPU (Tableau Statique, int64_t**)'
 set xlabel 'Taille N'
 set ylabel 'Cycles CPU (echelle log)'
 set grid

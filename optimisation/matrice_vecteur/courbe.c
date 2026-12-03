@@ -84,7 +84,7 @@ void tracer_courbe_tabStat()
         return;
     }
 
-    fprintf(f_plot, "set title 'Comparaison des cycles CPU (Tableau 2D, int64_t**)'\n");
+    fprintf(f_plot, "set title 'Comparaison des cycles CPU (Tableau Statique, int64_t**)'\n");
     fprintf(f_plot, "set xlabel 'Taille N'\n");
     fprintf(f_plot, "set ylabel 'Cycles CPU (echelle log)'\n");
     fprintf(f_plot, "set grid\n");
