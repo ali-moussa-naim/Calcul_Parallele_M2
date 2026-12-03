@@ -5,5 +5,6 @@
 
 void tracer_courbe_tab1D();
 void tracer_courbe_tab2D();
+void tracer_courbe_tabStat();
 
 #endif

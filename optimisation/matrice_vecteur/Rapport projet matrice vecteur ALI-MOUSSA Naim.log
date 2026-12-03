@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.4.28)  30 NOV 2026 20:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.4.28)  3 DEC 2026 08:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -63,10 +63,30 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@float@everytoks=\toks21
 \@floatcapt=\box54
 )
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen149
+\lightrulewidth=\dimen150
+\cmidrulewidth=\dimen151
+\belowrulesep=\dimen152
+\belowbottomsep=\dimen153
+\aboverulesep=\dimen154
+\abovetopsep=\dimen155
+\cmidrulesep=\dimen156
+\cmidrulekern=\dimen157
+\defaultaddspace=\dimen158
+\@cmidla=\count272
+\@cmidlb=\count273
+\@aboverulesep=\dimen159
+\@belowrulesep=\dimen160
+\@thisruleclass=\count274
+\@lastruleclass=\count275
+\@thisrulewidth=\dimen161
+)
 (C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
 tex.def
 File: l3backend-pdftex.def 2025-03-14 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count272
+\l__color_backend_stack_int=\count276
 )
 
 LaTeX Warning: Unused global option(s):
@@ -82,37 +102,40 @@ LaTeX Warning: Label `fig:courbe_1d' multiply defined.
 
 LaTeX Warning: Label `fig:courbe_2d' multiply defined.
 
+
+LaTeX Warning: Label `fig:courbe_2d' multiply defined.
+
 )
 \openout1 = `"Rapport projet matrice vecteur ALI-MOUSSA Naim.aux"'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
 
 (C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count273
-\scratchdimen=\dimen149
+\scratchcounter=\count277
+\scratchdimen=\dimen162
 \scratchbox=\box55
-\nofMPsegments=\count274
-\nofMParguments=\count275
+\nofMPsegments=\count278
+\nofMParguments=\count279
 \everyMPshowfont=\toks22
-\MPscratchCnt=\count276
-\MPscratchDim=\dimen150
-\MPnumerator=\count277
-\makeMPintoPDFobject=\count278
+\MPscratchCnt=\count280
+\MPscratchDim=\dimen163
+\MPnumerator=\count281
+\makeMPintoPDFobject=\count282
 \everyMPtoPDFconversion=\toks23
 )
 (C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
@@ -126,11 +149,11 @@ fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <12> on input line 13.
+(Font)              <12> on input line 14.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <8> on input line 13.
+(Font)              <8> on input line 14.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line 13.
+(Font)              <6> on input line 14.
 
 
 [1
@@ -155,104 +178,135 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 <courbe0_tab_1D.png, id=21, 481.8pt x 361.35pt>
 File: courbe0_tab_1D.png Graphic file (type png)
 <use courbe0_tab_1D.png>
-Package pdftex.def Info: courbe0_tab_1D.png  used on input line 40.
+Package pdftex.def Info: courbe0_tab_1D.png  used on input line 43.
 (pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
 
-
-[5 <./courbe0_tab_1D.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 51--55
-
+Overfull \hbox (24.8461pt too wide) in paragraph at lines 52--67
+ [][] 
  []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 63--66
-
- []
-
-
-
-[6]
-<courbe02_tab_1D.png, id=34, 481.8pt x 361.35pt>
-File: courbe02_tab_1D.png Graphic file (type png)
-<use courbe02_tab_1D.png>
-Package pdftex.def Info: courbe02_tab_1D.png  used on input line 69.
-(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
-
-Overfull \hbox (1.30798pt too wide) in paragraph at lines 74--77
-[]\T1/cmr/m/n/10 On con-state glob-ale-ment la même hiérar-chie en-tre les opér
-a-tions, sauf qu'avec
- []
-
-LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 79.
-
-Overfull \hbox (67.84958pt too wide) in paragraph at lines 82--83
-[]\T1/cmr/bx/n/10 Vectorisation pru-dente : \T1/cmr/m/n/10 il ac-tive l'auto-ve
-ctorisation (\T1/cmtt/m/n/10 -ftree-loop-vectorize\T1/cmr/m/n/10 ),
- []
-
-
-Overfull \hbox (71.0488pt too wide) in paragraph at lines 82--83
-\T1/cmr/m/n/10 mais la bride avec un mod-èle de coût con-ser-va-teur (\T1/cmtt/
-m/n/10 -fvect-cost-model=very-cheap\T1/cmr/m/n/10 )
- []
-
-
-
-[7 <./courbe02_tab_1D.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 87--90
-
- []
-
-<courbefast_tab1D.png, id=39, 481.8pt x 361.35pt>
-File: courbefast_tab1D.png Graphic file (type png)
-<use courbefast_tab1D.png>
-Package pdftex.def Info: courbefast_tab1D.png  used on input line 93.
-(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
-
-
-[8 <./courbefast_tab1D.png (PNG copy)>]
-
-[9]
-Overfull \hbox (21.88263pt too wide) in paragraph at lines 115--118
-\T1/cmr/m/n/10 faisons la même étude ex-péri-men-tale pour un tableau à deux di
--men-sions (\T1/cmtt/m/n/10 int64_t**\T1/cmr/m/n/10 ).
- []
-
-
-Overfull \hbox (11.52405pt too wide) in paragraph at lines 115--118
-\T1/cmr/m/n/10 Les mesures ont été ef-fec-tuées avec les fonc-tions \T1/cmtt/m/
-n/10 mesure_mat_vec\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 mesure_vec_mat
- []
-
-<courbe0_tab_2D.png, id=47, 481.8pt x 361.35pt>
-File: courbe0_tab_2D.png Graphic file (type png)
-<use courbe0_tab_2D.png>
-Package pdftex.def Info: courbe0_tab_2D.png  used on input line 121.
-(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
-
-
-[10 <./courbe0_tab_2D.png (PNG copy)>]
-<courbe02_tab_2D.png, id=51, 481.8pt x 361.35pt>
-File: courbe02_tab_2D.png Graphic file (type png)
-<use courbe02_tab_2D.png>
-Package pdftex.def Info: courbe02_tab_2D.png  used on input line 138.
-(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
-<courbefast_tab_2D.png, id=52, 481.8pt x 361.35pt>
-File: courbefast_tab_2D.png Graphic file (type png)
-<use courbefast_tab_2D.png>
-Package pdftex.def Info: courbefast_tab_2D.png  used on input line 148.
-(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 
-[11 <./courbe02_tab_2D.png (PNG copy)>]
+[5 <./courbe0_tab_1D.png (PNG copy)>]
 
-[12 <./courbefast_tab_2D.png (PNG copy)>]
-(Rapport projet matrice vecteur ALI-MOUSSA Naim.aux)
+[6]
+<courbe02_tab_1D.png, id=35, 481.8pt x 361.35pt>
+File: courbe02_tab_1D.png Graphic file (type png)
+<use courbe02_tab_1D.png>
+Package pdftex.def Info: courbe02_tab_1D.png  used on input line 88.
+(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
+
+Overfull \hbox (24.8461pt too wide) in paragraph at lines 97--112
+ [][] 
+ []
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Overfull \hbox (24.52454pt too wide) in paragraph at lines 115--116
+[]\T1/cmr/m/n/10 Cette évo-lu-tion s'explique par l'action com-binée du com-pi-
+la-teur et de l'architecture
+ []
+
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 117.
+
+
+[7 <./courbe02_tab_1D.png (PNG copy)>]
+<courbefast_tab_1D.png, id=40, 481.8pt x 361.35pt>
+File: courbefast_tab_1D.png Graphic file (type png)
+<use courbefast_tab_1D.png>
+Package pdftex.def Info: courbefast_tab_1D.png  used on input line 125.
+(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Overfull \hbox (24.8461pt too wide) in paragraph at lines 134--149
+ [][] 
+ []
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+
+[8]
+
+[9 <./courbefast_tab_1D.png (PNG copy)>]
+
+[10]
+Overfull \hbox (26.52405pt too wide) in paragraph at lines 169--170
+[]\T1/cmr/m/n/10 Les mesures ont été ef-fec-tuées avec les fonc-tions \T1/cmtt/
+m/n/10 mesure_mat_vec\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 mesure_vec_mat
+ []
+
+<courbe0_tab_2D.png, id=50, 481.8pt x 361.35pt>
+File: courbe0_tab_2D.png Graphic file (type png)
+<use courbe0_tab_2D.png>
+Package pdftex.def Info: courbe0_tab_2D.png  used on input line 173.
+(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
+
+Overfull \hbox (24.8461pt too wide) in paragraph at lines 182--197
+ [][] 
+ []
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+
+[11 <./courbe0_tab_2D.png (PNG copy)>]
+<courbe02_tab_2D.png, id=54, 481.8pt x 361.35pt>
+File: courbe02_tab_2D.png Graphic file (type png)
+<use courbe02_tab_2D.png>
+Package pdftex.def Info: courbe02_tab_2D.png  used on input line 211.
+(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Overfull \hbox (24.8461pt too wide) in paragraph at lines 220--235
+ [][] 
+ []
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+
+[12]
+
+[13 <./courbe02_tab_2D.png (PNG copy)>]
+<courbefast_tab_2D.png, id=62, 481.8pt x 361.35pt>
+File: courbefast_tab_2D.png Graphic file (type png)
+<use courbefast_tab_2D.png>
+Package pdftex.def Info: courbefast_tab_2D.png  used on input line 249.
+(pdftex.def)             Requested size: 293.2521pt x 219.94348pt.
+
+Overfull \hbox (24.8461pt too wide) in paragraph at lines 258--273
+ [][] 
+ []
+
+
+
+[14 <./courbefast_tab_2D.png (PNG copy)>]
+Overfull \hbox (3.89069pt too wide) in paragraph at lines 281--282
+[]\T1/cmr/m/n/10 En con-clu-sion, bien que la représen-ta-tion en tableau de po
+in-teurs (\T1/cmtt/m/n/10 int64_t**\T1/cmr/m/n/10 )
+ []
+
+
+
+[15]
+
+[16] (Rapport projet matrice vecteur ALI-MOUSSA Naim.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-03-26>
@@ -263,13 +317,13 @@ LaTeX Warning: There were multiply-defined labels.
 
  ) 
 Here is how much of TeX's memory you used:
- 1683 strings out of 469959
- 27510 string characters out of 5469834
- 433121 words of memory out of 5000000
- 28490 multiletter control sequences out of 15000+600000
+ 1769 strings out of 469959
+ 28996 string characters out of 5469834
+ 438121 words of memory out of 5000000
+ 28572 multiletter control sequences out of 15000+600000
  636986 words of font info for 60 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,7n,65p,1160b,247s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,9n,65p,1063b,254s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi
 1000.pk> <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
 0\tcrm1000.pk> <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
@@ -286,10 +340,10 @@ s/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb>
 <C:/Users/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
 r7.pfb><C:/Users/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
 s/cm/cmsy10.pfb>
-Output written on "Rapport projet matrice vecteur ALI-MOUSSA Naim.pdf" (12 page
-s, 397183 bytes).
+Output written on "Rapport projet matrice vecteur ALI-MOUSSA Naim.pdf" (16 page
+s, 417468 bytes).
 PDF statistics:
- 378 PDF objects out of 1000 (max. 8388607)
+ 402 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  31 words of extra memory for PDF output out of 10000 (max. 10000000)
 

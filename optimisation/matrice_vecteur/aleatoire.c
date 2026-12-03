@@ -84,3 +84,30 @@ int64_t** gen_matrix_rand_2()
 
     return matrice;
 }
+
+/*
+Fonction pour générer un vecteur aléatoirement, tableau statique
+*/
+void gen_vector_rand_2(int64_t vecteur[N])
+{
+    for(int i = 0; i < N; i++)
+    {
+        int64_t nb_alea = random_int64_posix();
+        vecteur[i] = nb_alea;
+    }
+}
+
+/*
+Fonction pour générer une matrice aléatoirement, tableau statique 
+*/
+void gen_matrix_rand_3(int64_t matrice[N][N])
+{
+    for(int i = 0; i < N; i++)
+    {
+        for(int j = 0; j < N; j++)
+        {
+            int64_t nb_alea = random_int64_posix();
+            matrice[i][j] = nb_alea;
+        }
+    }
+}

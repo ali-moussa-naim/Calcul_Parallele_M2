@@ -71,3 +71,36 @@ void tracer_courbe_tab2D()
     snprintf(command, sizeof(command), "gnuplot -persist \"%s\" &", gnuname);
     system(command);
 }
+
+void tracer_courbe_tabStat()
+{
+    const char* gnuname = "plotingFileStat.txt";
+    char command[512];
+
+    FILE* f_plot = fopen(gnuname, "w");
+    if (f_plot == NULL)
+    {
+        fprintf(stderr, "Impossible de creer le fichier %s.\n", gnuname);
+        return;
+    }
+
+    fprintf(f_plot, "set title 'Comparaison des cycles CPU (Tableau 2D, int64_t**)'\n");
+    fprintf(f_plot, "set xlabel 'Taille N'\n");
+    fprintf(f_plot, "set ylabel 'Cycles CPU (echelle log)'\n");
+    fprintf(f_plot, "set grid\n");
+    fprintf(f_plot, "set autoscale x\n");
+    fprintf(f_plot, "set logscale y\n"); // Indispensable pour voir O(N^2) et O(N^3) ensemble
+    fprintf(f_plot, "set key left top box\n");
+
+    // Tracé des 3 courbes sur le même repère (séparées par des virgules)
+    fprintf(f_plot,
+            "plot 'dataStat.txt' using 1:2 title 'Vecteur * Matrice' with linespoints lc rgb 'red' lw 2 pt 7, "
+            "'dataStat.txt' using 1:3 title 'Matrice * Vecteur' with linespoints lc rgb 'blue' lw 2 pt 5, "
+            "'dataStat.txt' using 1:4 title 'Matrice * Matrice' with linespoints lc rgb 'green' lw 2 pt 9\n");
+
+    fclose(f_plot);
+
+    // Lancement affichage
+    snprintf(command, sizeof(command), "gnuplot -persist \"%s\" &", gnuname);
+    system(command);
+}

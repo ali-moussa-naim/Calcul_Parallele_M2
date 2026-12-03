@@ -8,7 +8,7 @@
 #include <stdint.h>
 
 #ifndef N
-#define N 20
+#define N 5
 #endif
 
 #define NTEST 1000

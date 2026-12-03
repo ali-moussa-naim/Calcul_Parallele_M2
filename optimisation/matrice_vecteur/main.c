@@ -27,6 +27,10 @@ int main()
     int64_t** mat = NULL;
     int64_t** mat1 = NULL;
 
+    int64_t v1[N];
+    int64_t m1[N][N];
+    int64_t m2[N][N];
+
     // Vérification des allocations
     vecteur = gen_vector_rand();
 
@@ -75,6 +79,10 @@ int main()
         return 1;
     }
 
+    gen_vector_rand_2(v1);
+    gen_matrix_rand_3(m1);
+    gen_matrix_rand_3(m2);
+
     printf("Nombres de cycles pour matrice = Tableau de taille %d:\n", N);
     printf("\n");
 
@@ -86,7 +94,7 @@ int main()
         return 1;
     }
 
-    printf("Vecteur * matrice : %.2f cycles en moyenne\n", cycles_vec_mat);
+    printf("Vecteur * Matrice : %.2f cycles en moyenne\n", cycles_vec_mat);
 
     double cycles_mat_vec = mesure_mat_vec(matrice1, vecteur);
 
@@ -96,7 +104,7 @@ int main()
         return 1;
     }
 
-    printf("Matrice * vecteur : %.2f cycles en moyenne\n", cycles_mat_vec);
+    printf("Matrice * Vecteur : %.2f cycles en moyenne\n", cycles_mat_vec);
 
     double cycles_mat_mat = mesure_mat_mat(matrice1, matrice2);
 
@@ -119,7 +127,7 @@ int main()
         return 1;
     }
 
-    printf("Vecteur * matrice : %.2f cycles en moyenne\n", cycles_vec_mat_2);
+    printf("Vecteur * Matrice : %.2f cycles en moyenne\n", cycles_vec_mat_2);
 
     double cycles_mat_vec_2 = mesure_mat_vec_2(mat1, vec);
 
@@ -141,7 +149,20 @@ int main()
 
     printf("Matrice * Matrice : %.2f cycles en moyenne\n", cycles_mat_mat_2);
 
-    /**/
+    printf("\n");
+    printf("Nombres de cycles pour tableaux statique:\n");
+    printf("\n");
+
+    double cycles_vec_mat_3 = mesure_vec_mat_3(v1, m1);
+    printf("Vecteur * Matrice : %.2f cycles en moyenne\n", cycles_vec_mat_3);
+
+    double cycles_mat_vec_3 = mesure_mat_vec_3(v1, m2);
+    printf("Matrice * Vecteur : %.2f cycles en moyenne\n", cycles_mat_vec_3);
+
+    double cycles_mat_mat_3 = mesure_mat_mat_3(m1, m2);
+    printf("Matrice * Matrice : %.2f cycles en moyenne\n", cycles_mat_mat_3);
+
+    /*
     // Affichage courbe tableau 1D : écriture des mesures dans data.txt puis tracé
     FILE* f_data1D = fopen("data1D.txt", "a");
     if (f_data1D == NULL)
@@ -156,7 +177,6 @@ int main()
     }
     
 
-    /*
     FILE* f_data2D = fopen("data2D.txt", "a");
     if (f_data2D == NULL)
     {
@@ -168,7 +188,20 @@ int main()
         fclose(f_data2D);
         tracer_courbe_tab2D();
     }
-    */
+        */
+
+    FILE* f_dataStat = fopen("dataStat.txt", "a");
+    if (f_dataStat == NULL)
+    {
+        fprintf(stderr, "Erreur : impossible d'ouvrir data.txt\n");
+    }
+    else
+    {
+        fprintf(f_dataStat, "%d\t%.2f\t%.2f\t%.2f\n", N, cycles_vec_mat_2, cycles_mat_vec_2, cycles_mat_mat_2);
+        fclose(f_dataStat);
+        tracer_courbe_tabStat();
+    }
+
 
     // Désallocation mémoire
     free(vecteur);

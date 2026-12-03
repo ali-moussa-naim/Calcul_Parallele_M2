@@ -5,7 +5,7 @@ SOURCES = $(wildcard *.c)
 OBJECTS = $(SOURCES:.c=.o)
 HEADERS = $(wildcard *.h)
 TARGET = main
-SIZES = 1 2 4 8 16 32 64 128 184
+SIZES = 1 2 4 8 16 32 64 128 
 
 all: $(TARGET)
 
@@ -21,8 +21,9 @@ $(TARGET): $(OBJECTS)
 bench:
 	@> data_1D.txt
 	@> data_2D.txt
+	@< dataStat.txt
 	@for n in $(SIZES); do \
-		gcc -Ofast -DN=$$n main.c calcul.c mesure.c aleatoire.c affichage.c courbe.c -o prog && \
+		gcc -O0 -DN=$$n main.c calcul.c mesure.c aleatoire.c affichage.c courbe.c -o prog && \
 		./prog; \
 	done
 
