@@ -23,7 +23,7 @@ bench:
 	@> data_2D.txt
 	@< dataStat.txt
 	@for n in $(SIZES); do \
-		gcc -Ofast -DN=$$n main.c calcul.c mesure.c aleatoire.c affichage.c courbe.c -o prog && \
+		gcc -O0 -DN=$$n main.c calcul.c mesure.c aleatoire.c affichage.c courbe.c -o prog && \
 		./prog; \
 	done
 

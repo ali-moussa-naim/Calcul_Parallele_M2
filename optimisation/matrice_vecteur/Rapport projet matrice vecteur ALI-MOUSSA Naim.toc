@@ -1,6 +1,7 @@
+\babel@toc {french}{}\relax 
 \contentsline {section}{\numberline {1}Introduction}{3}{}%
-\contentsline {section}{\numberline {2}Architecture du projet}{4}{}%
-\contentsline {section}{\numberline {3}Les représentations de matrice en séquentiel}{5}{}%
-\contentsline {subsection}{\numberline {3.1}Tableau à 1 dimension}{5}{}%
-\contentsline {subsection}{\numberline {3.2}Tableau à 2 dimensions}{11}{}%
-\contentsline {subsection}{\numberline {3.3}Tableau à 2 dimensions statique}{16}{}%
+\contentsline {section}{\numberline {2}Architecture du projet}{3}{}%
+\contentsline {section}{\numberline {3}Les représentations de matrice en séquentiel}{4}{}%
+\contentsline {subsection}{\numberline {3.1}Tableau à 1 dimension (\texttt {int64\_t*})}{4}{}%
+\contentsline {subsection}{\numberline {3.2}Tableau à 2 dimensions dynamique (\texttt {int64\_t**})}{7}{}%
+\contentsline {subsection}{\numberline {3.3}Tableau à 2 dimensions statique (\texttt {int64\_t[N][N]})}{11}{}%

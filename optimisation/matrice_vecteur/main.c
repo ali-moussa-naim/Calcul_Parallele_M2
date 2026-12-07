@@ -176,6 +176,7 @@ int main()
         tracer_courbe_tab1D();
     }
     
+    /*
     // Affichage courbe tableau 2D: écriture des mesures dans data2D.txt puis tracé
     FILE* f_data2D = fopen("data2D.txt", "a");
     if (f_data2D == NULL)
@@ -201,7 +202,7 @@ int main()
         fclose(f_dataStat);
         tracer_courbe_tabStat();
     }
-
+    */
 
     // Désallocation mémoire
     free(vecteur);
