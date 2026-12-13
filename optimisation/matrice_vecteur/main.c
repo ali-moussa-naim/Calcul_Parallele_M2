@@ -3,8 +3,8 @@
 #include "calcul.h"
 #include "mesure.h"
 #include "courbe.h"
-
-#include <time.h>
+#include "calcul_avx.h"
+#include "mesure_avx.h"
 
 /*
 Comparer quand on utilise malloc et v[n] avec des options de compilation différentes
@@ -13,6 +13,8 @@ Notion de stride
 Vérifier que l'on a les bons facteurs d'accélération en AVX
 */
 
+/*
+Partie Séquentielle
 int main()
 {
     // initialisation du seed
@@ -176,7 +178,7 @@ int main()
         tracer_courbe_tab1D();
     }
     
-    /*
+    
     // Affichage courbe tableau 2D: écriture des mesures dans data2D.txt puis tracé
     FILE* f_data2D = fopen("data2D.txt", "a");
     if (f_data2D == NULL)
@@ -202,7 +204,7 @@ int main()
         fclose(f_dataStat);
         tracer_courbe_tabStat();
     }
-    */
+    
 
     // Désallocation mémoire
     free(vecteur);
@@ -217,6 +219,67 @@ int main()
     }
     free(mat);
     free(mat1);
+
+    return 0;
+}
+
+*/
+
+/*
+Partie parallèle
+*/
+int main()
+{
+    srand((unsigned int)time(NULL));
+
+    // Initialisation aléatoire des variables
+    int64_t* v1 = gen_vector_rand();
+    int64_t* m1 = gen_matrix_rand();
+    int64_t* m2 = gen_matrix_rand();
+
+    // Initialisation des variables AVX
+    int64_t* v2_avx = calloc(N, sizeof(int64_t));
+    int64_t* v3_avx = calloc(N, sizeof(int64_t));
+    int64_t* m3_avx = calloc(N * N, sizeof(int64_t));
+
+    // Initialisation des variables séquentielles
+    int64_t* v2_seq = calloc(N, sizeof(int64_t));
+    int64_t* v3_seq = calloc(N, sizeof(int64_t));
+    int64_t* m3_seq = calloc(N * N, sizeof(int64_t));
+
+    // Calcul en AVX
+    vec_mat_avx(v1, m1, v2_avx);
+    mat_vec_avx(m2, v2_avx, v3_avx);
+    mat_mat_avx(m1, m2, m3_avx);
+
+    // Calcul en séquentiel
+    v2_seq = comp_vec_mat(v1, m1);
+    v3_seq = comp_mat_vec(m2, v2_seq);
+    m3_seq = comp_mat_mat(m1, m2);
+
+    int ok = 1;
+    ok &= verifier(v2_seq, v2_avx, "Vecteur * Matrice");
+    ok &= verifier(v3_seq, v3_avx, "Matrice * Vecteur");
+    ok &= verifier_2(m3_seq, m3_avx, "Matrice * Matrice");
+
+    if (ok) 
+    {
+        printf("[OK] N=%d : Resultats AVX2 strictement identiques au sequentiel.\n", N);
+    }
+
+    double cycles_vec_mat_avx = mesure_vec_mat_avx(v2_avx, m3_avx);
+    double cycles_mat_vec_avx = mesure_mat_vec_avx(m3_avx, v3_avx);
+    double cycles_mat_mat_avx = mesure_mat_mat_avx(m2, m3_avx);
+
+    printf("Mesures des opérations:\n");
+
+    printf("Vecteur * Matrice = %.2f\n", cycles_vec_mat_avx);
+    printf("Matrice * Vecteur = %.2f\n", cycles_mat_vec_avx);
+    printf("Matrice * Matrice = %.2f\n", cycles_mat_mat_avx);
+
+    free(v1); free(m1); free(m2);
+    free(v2_avx); free(v3_avx); free(m3_avx);
+    free(v2_seq); free(v3_seq); free(m3_seq);
 
     return 0;
 }

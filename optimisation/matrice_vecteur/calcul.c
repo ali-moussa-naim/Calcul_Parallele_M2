@@ -207,3 +207,34 @@ void comp_mat_mat_3(int64_t mat1[N][N], int64_t mat2[N][N], int64_t res[N][N])
         }
     }
 }
+
+/*
+Fonction pour comparer les résultats
+*/
+int verifier(const int64_t* seq, const int64_t* avx, const char* nom) 
+{
+    for(int i = 0; i < N; i++) 
+    {
+        if(seq[i] != avx[i]) 
+        {
+            fprintf(stderr, "[ERREUR] %s differe a l'indice %d : seq=%ld vs avx2=%ld\n",
+                    nom, i, seq[i], avx[i]);
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int verifier_2(const int64_t* seq, const int64_t* avx, const char* nom) 
+{
+    for(int i = 0; i < N * N; i++) 
+    {
+        if(seq[i] != avx[i]) 
+        {
+            fprintf(stderr, "[ERREUR] %s differe a l'indice %d : seq=%ld vs avx2=%ld\n",
+                    nom, i, seq[i], avx[i]);
+            return 0;
+        }
+    }
+    return 1;
+}

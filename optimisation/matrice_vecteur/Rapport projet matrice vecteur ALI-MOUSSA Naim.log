@@ -1,398 +1,483 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.9.23)  7 DEC 2026 10:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.4.28)  13 DEC 2026 17:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**"Rapport projet matrice vecteur ALI-MOUSSA Naim.tex"
-(./Rapport projet matrice vecteur ALI-MOUSSA Naim.tex
-LaTeX2e <2023-11-01> patch level 1
-L3 programming layer <2024-01-22>
-(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
-(/usr/share/texlive/texmf-dist/tex/latex/base/size12.clo
-File: size12.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+**"./Rapport projet matrice vecteur ALI-MOUSSA Naim.tex"
+(Rapport projet matrice vecteur ALI-MOUSSA Naim.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-03-26>
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo
+File: size12.clo 2024/06/29 v1.4n Standard LaTeX file (size option)
 )
-\c@part=\count187
-\c@section=\count188
-\c@subsection=\count189
-\c@subsubsection=\count190
-\c@paragraph=\count191
-\c@subparagraph=\count192
-\c@figure=\count193
-\c@table=\count194
-\abovecaptionskip=\skip48
-\belowcaptionskip=\skip49
-\bibindent=\dimen140
+\c@part=\count197
+\c@section=\count198
+\c@subsection=\count199
+\c@subsubsection=\count266
+\c@paragraph=\count267
+\c@subparagraph=\count268
+\c@figure=\count269
+\c@table=\count270
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen146
 )
-(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
-Package: inputenc 2021/02/14 v1.3d Input encoding file
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks17
 \inpenc@posthook=\toks18
 )
-(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
 )
-(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
-Package: babel 2024/01/07 v24.1 The Babel package
-\babel@savecnt=\count195
-\U@D=\dimen141
-\l@unhyphenated=\language9
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+Package: babel 2025/04/14 v25.7 The multilingual framework for pdfLaTeX, LuaLaT
+eX and XeLaTeX
+\babel@savecnt=\count271
+\U@D=\dimen147
+\l@unhyphenated=\language79
 
-(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
 \bbl@readstream=\read2
-\bbl@dirlevel=\count196
+\bbl@dirlevel=\count272
 
-(/usr/share/texlive/texmf-dist/tex/generic/babel-french/french.ldf
-Language: french 2023-12-19 v3.5r French support from the babel system
-Package babel Info: Hyphen rules for 'acadian' set to \l@french
-(babel)             (\language8). Reported on input line 91.
-Package babel Info: Hyphen rules for 'canadien' set to \l@french
-(babel)             (\language8). Reported on input line 92.
-\FB@stdchar=\count197
-Package babel Info: Making : an active character on input line 420.
-Package babel Info: Making ; an active character on input line 421.
-Package babel Info: Making ! an active character on input line 422.
-Package babel Info: Making ? an active character on input line 423.
-\FBguill@level=\count198
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg
+File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
+ babel
+)
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/generic/babel-french\french.l
+df
+Language: french 2025-08-15 v4.0e French support from the babel system
+
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/generic/babel-french\french3.
+ldf
+Language: french 2025-08-15 v3.7e French support from the babel system
+\FB@stdchar=\count273
+Package babel Info: Making : an active character on input line 273.
+Package babel Info: Making ; an active character on input line 274.
+Package babel Info: Making ! an active character on input line 275.
+Package babel Info: Making ? an active character on input line 276.
+\FBguill@level=\count274
 \FBold@everypar=\toks19
-\FB@Mht=\dimen142
-\mc@charclass=\count199
-\mc@charfam=\count266
-\mc@charslot=\count267
-\std@mcc=\count268
-\dec@mcc=\count269
-\FB@parskip=\dimen143
-\listindentFB=\dimen144
-\descindentFB=\dimen145
-\labelindentFB=\dimen146
-\labelwidthFB=\dimen147
-\leftmarginFB=\dimen148
-\parindentFFN=\dimen149
-\FBfnindent=\dimen150
-))
-(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/fr/babel-french.tex
+\FB@Mht=\dimen148
+\mc@charclass=\count275
+\mc@charfam=\count276
+\mc@charslot=\count277
+\std@mcc=\count278
+\dec@mcc=\count279
+\FB@pardim=\dimen149
+\listindentFB=\dimen150
+\descindentFB=\dimen151
+\labelindentFB=\dimen152
+\labelwidthFB=\dimen153
+\leftmarginFB=\dimen154
+\parindentFFN=\dimen155
+\FBfnindent=\dimen156
+)))
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/fr\babel
+-french.tex
 Package babel Info: Importing font and identification data for french
 (babel)             from babel-fr.ini. Reported on input line 11.
 )
-(/usr/share/texlive/texmf-dist/tex/latex/carlisle/scalefnt.sty)
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/carlisle\scalefnt.sty)
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks20
 )
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
-Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
 
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
-Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
-
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
-Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 )
-(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
-Package graphics Info: Driver file: pdftex.def on input line 107.
+Package graphics Info: Driver file: pdftex.def on input line 106.
 
-(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
-File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
 ))
-\Gin@req@height=\dimen151
-\Gin@req@width=\dimen152
-)
-(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+\Gin@req@height=\dimen157
+\Gin@req@width=\dimen158
+) (C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count270
+\c@float@type=\count280
 \float@exts=\toks21
-\float@box=\box51
+\float@box=\box53
 \@float@everytoks=\toks22
-\@floatcapt=\box52
+\@floatcapt=\box54
 )
-(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen153
-\lightrulewidth=\dimen154
-\cmidrulewidth=\dimen155
-\belowrulesep=\dimen156
-\belowbottomsep=\dimen157
-\aboverulesep=\dimen158
-\abovetopsep=\dimen159
-\cmidrulesep=\dimen160
-\cmidrulekern=\dimen161
-\defaultaddspace=\dimen162
-\@cmidla=\count271
-\@cmidlb=\count272
-\@aboverulesep=\dimen163
-\@belowrulesep=\dimen164
-\@thisruleclass=\count273
-\@lastruleclass=\count274
-\@thisrulewidth=\dimen165
+\heavyrulewidth=\dimen159
+\lightrulewidth=\dimen160
+\cmidrulewidth=\dimen161
+\belowrulesep=\dimen162
+\belowbottomsep=\dimen163
+\aboverulesep=\dimen164
+\abovetopsep=\dimen165
+\cmidrulesep=\dimen166
+\cmidrulekern=\dimen167
+\defaultaddspace=\dimen168
+\@cmidla=\count281
+\@cmidlb=\count282
+\@aboverulesep=\dimen169
+\@belowrulesep=\dimen170
+\@thisruleclass=\count283
+\@lastruleclass=\count284
+\@thisrulewidth=\dimen171
 )
-(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
-File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count275
-\l__pdf_internal_box=\box53
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count285
+\Gm@cntv=\count286
+\c@Gm@tempcnt=\count287
+\Gm@bindingoffset=\dimen172
+\Gm@wd@mp=\dimen173
+\Gm@odd@mp=\dimen174
+\Gm@even@mp=\dimen175
+\Gm@layoutwidth=\dimen176
+\Gm@layoutheight=\dimen177
+\Gm@layouthoffset=\dimen178
+\Gm@layoutvoffset=\dimen179
+\Gm@dimlist=\toks23
+
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2024/11/05 v2.17t AMS math features
+\@mathmargin=\skip51
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks24
+\ex@=\dimen180
+))
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen181
 )
-(./Rapport projet matrice vecteur ALI-MOUSSA Naim.aux)
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count288
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count289
+\leftroot@=\count290
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count291
+\DOTSCASE@=\count292
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box55
+\strutbox@=\box56
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen182
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count293
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count294
+\dotsspace@=\muskip17
+\c@parentequation=\count295
+\dspbrk@lvl=\count296
+\tag@help=\toks25
+\row@=\count297
+\column@=\count298
+\maxfields@=\count299
+\andhelp@=\toks26
+\eqnshift@=\dimen183
+\alignsep@=\dimen184
+\tagshift@=\dimen185
+\tagwidth@=\dimen186
+\totwidth@=\dimen187
+\lineht@=\dimen188
+\@envbody=\toks27
+\multlinegap=\skip52
+\multlinetaggap=\skip53
+\mathdisplay@stack=\toks28
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def
+File: l3backend-pdftex.def 2025-03-14 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count300
+) (Rapport projet matrice vecteur ALI-MOUSSA Naim.aux
+Package babel Info: 'french' activates 'french' shorthands.
+(babel)             Reported  on input line 8.
+)
 \openout1 = `"Rapport projet matrice vecteur ALI-MOUSSA Naim.aux"'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Info: Redefining \degres on input line 13.
-LaTeX Info: Redefining \up on input line 13.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Info: Redefining \degres on input line 15.
 
-(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count276
-\scratchdimen=\dimen166
-\scratchbox=\box54
-\nofMPsegments=\count277
-\nofMParguments=\count278
-\everyMPshowfont=\toks23
-\MPscratchCnt=\count279
-\MPscratchDim=\dimen167
-\MPnumerator=\count280
-\makeMPintoPDFobject=\count281
-\everyMPtoPDFconversion=\toks24
-) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+\scratchcounter=\count301
+\scratchdimen=\dimen189
+\scratchbox=\box57
+\nofMPsegments=\count302
+\nofMParguments=\count303
+\everyMPshowfont=\toks29
+\MPscratchCnt=\count304
+\MPscratchDim=\dimen190
+\MPnumerator=\count305
+\makeMPintoPDFobject=\count306
+\everyMPtoPDFconversion=\toks30
+)
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+) (C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/grfext\grfext.sty
+Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
+
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+))
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+))
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
+Package grfext Info: Graphics extension search list:
+(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 504.
 
-(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
-File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
-e
+(C:\Users\matig\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <14.4> on input line 15.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <7> on input line 15.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: <default>
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(71.13188pt, 472.03123pt, 71.13188pt)
+* v-part:(T,H,B)=(71.13188pt, 652.70622pt, 71.13188pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=472.03123pt
+* \textheight=652.70622pt
+* \oddsidemargin=-1.1381pt
+* \evensidemargin=-1.1381pt
+* \topmargin=-38.1381pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=44.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+
 
 [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-(./Rapport projet matrice vecteur ALI-MOUSSA Naim.toc
-LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 5
-.
-
-(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
-File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
-)
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <12> on input line 5.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <8> on input line 5.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line 5.
-)
+{C:/Users/matig/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
+(Rapport projet matrice vecteur ALI-MOUSSA Naim.toc)
 \tf@toc=\write3
 \openout3 = `"Rapport projet matrice vecteur ALI-MOUSSA Naim.toc"'.
 
- [2]
+
+
+[2]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 31.
- [3]
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 33.
+
+
+[3]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 39.
-<courbe0_tab_1D.png, id=20, 481.8pt x 361.35pt>
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 41.
+<courbe0_tab_1D.png, id=19, 481.8pt x 361.35pt>
 File: courbe0_tab_1D.png Graphic file (type png)
 <use courbe0_tab_1D.png>
-Package pdftex.def Info: courbe0_tab_1D.png  used on input line 44.
-(pdftex.def)             Requested size: 312.00119pt x 234.00906pt.
+Package pdftex.def Info: courbe0_tab_1D.png  used on input line 46.
+(pdftex.def)             Requested size: 377.62642pt x 283.2248pt.
 
-Overfull \hbox (35.7878pt too wide) in paragraph at lines 53--69
- [][] 
- []
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-<courbe02_tab_1D.png, id=21, 481.8pt x 361.35pt>
-File: courbe02_tab_1D.png Graphic file (type png)
-<use courbe02_tab_1D.png>
-Package pdftex.def Info: courbe02_tab_1D.png  used on input line 75.
-(pdftex.def)             Requested size: 312.00119pt x 234.00906pt.
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-
-Overfull \hbox (35.7878pt too wide) in paragraph at lines 84--100
- [][] 
- []
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [4 <./courbe0_tab_1D.png (PNG copy)>]
-<courbefast_tab_1D.png, id=31, 481.8pt x 361.35pt>
+<courbe02_tab_1D.png, id=28, 481.8pt x 361.35pt>
+File: courbe02_tab_1D.png Graphic file (type png)
+<use courbe02_tab_1D.png>
+Package pdftex.def Info: courbe02_tab_1D.png  used on input line 77.
+(pdftex.def)             Requested size: 377.62642pt x 283.2248pt.
+
+
+[5 <./courbe02_tab_1D.png (PNG copy)>]
+<courbefast_tab_1D.png, id=33, 481.8pt x 361.35pt>
 File: courbefast_tab_1D.png Graphic file (type png)
 <use courbefast_tab_1D.png>
-Package pdftex.def Info: courbefast_tab_1D.png  used on input line 106.
-(pdftex.def)             Requested size: 312.00119pt x 234.00906pt.
+Package pdftex.def Info: courbefast_tab_1D.png  used on input line 108.
+(pdftex.def)             Requested size: 377.62642pt x 283.2248pt.
 
 
-LaTeX Warning: `!h' float specifier changed to `!ht'.
+[6 <./courbefast_tab_1D.png (PNG copy)>]
 
-
-Overfull \hbox (35.7878pt too wide) in paragraph at lines 115--131
- [][] 
- []
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-
-Overfull \hbox (7.66948pt too wide) in paragraph at lines 133--134
-[]\T1/cmr/bx/n/12 Analyse (\T1/cmtt/m/n/12 -Ofast\T1/cmr/bx/n/12 ) : \T1/cmr/m/
-n/12 L'auto-vectorisation AVX2 (trai-tant $\OT1/cmr/m/n/12 4$ \T1/cmr/m/n/12 en
--tiers \T1/cmtt/m/n/12 int64_t
- []
-
-[5 <./courbe02_tab_1D.png (PNG copy)>] [6 <./courbefast_tab_1D.png (PNG copy)>]
-<courbe0_tab_2D.png, id=38, 481.8pt x 361.35pt>
+[7]
+<courbe0_tab_2D.png, id=41, 481.8pt x 361.35pt>
 File: courbe0_tab_2D.png Graphic file (type png)
 <use courbe0_tab_2D.png>
-Package pdftex.def Info: courbe0_tab_2D.png  used on input line 141.
-(pdftex.def)             Requested size: 312.00119pt x 234.00906pt.
-
-Overfull \hbox (35.7878pt too wide) in paragraph at lines 150--166
- [][] 
- []
+Package pdftex.def Info: courbe0_tab_2D.png  used on input line 143.
+(pdftex.def)             Requested size: 377.62642pt x 283.2248pt.
 
 
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-<courbe02_tab_2D.png, id=39, 481.8pt x 361.35pt>
+[8 <./courbe0_tab_2D.png (PNG copy)>]
+<courbe02_tab_2D.png, id=45, 481.8pt x 361.35pt>
 File: courbe02_tab_2D.png Graphic file (type png)
 <use courbe02_tab_2D.png>
-Package pdftex.def Info: courbe02_tab_2D.png  used on input line 170.
-(pdftex.def)             Requested size: 312.00119pt x 234.00906pt.
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
+Package pdftex.def Info: courbe02_tab_2D.png  used on input line 174.
+(pdftex.def)             Requested size: 377.62642pt x 283.2248pt.
 
 
-Overfull \hbox (35.7878pt too wide) in paragraph at lines 179--195
- [][] 
- []
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-<courbefast_tab_2D.png, id=40, 481.8pt x 361.35pt>
+[9 <./courbe02_tab_2D.png (PNG copy)>]
+<courbefast_tab_2D.png, id=49, 481.8pt x 361.35pt>
 File: courbefast_tab_2D.png Graphic file (type png)
 <use courbefast_tab_2D.png>
-Package pdftex.def Info: courbefast_tab_2D.png  used on input line 199.
-(pdftex.def)             Requested size: 312.00119pt x 234.00906pt.
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
+Package pdftex.def Info: courbefast_tab_2D.png  used on input line 205.
+(pdftex.def)             Requested size: 377.62642pt x 283.2248pt.
 
 
-Overfull \hbox (35.7878pt too wide) in paragraph at lines 208--224
- [][] 
- []
+[10 <./courbefast_tab_2D.png (PNG copy)>]
 
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-[7 <./courbe0_tab_2D.png (PNG copy)>]
-Overfull \hbox (1.08345pt too wide) in paragraph at lines 228--229
-\T1/cmr/m/n/12 conti-guïté intra-ligne avan-tage \T1/cmr/m/it/12 Ma-trice $\OMS
-/cmsy/m/n/12 ^^B$ \T1/cmr/m/it/12 Vec-teur \T1/cmr/m/n/12 ($\OT1/cmr/m/n/12 83 
-769$ \T1/cmr/m/n/12 cycles contre
- []
-
-[8 <./courbe02_tab_2D.png (PNG copy)>] [9 <./courbefast_tab_2D.png (PNG copy)>]
-[10]
-<courbe0_tab_statique.png, id=54, 481.8pt x 361.35pt>
+[11]
+<courbe0_tab_statique.png, id=56, 481.8pt x 361.35pt>
 File: courbe0_tab_statique.png Graphic file (type png)
 <use courbe0_tab_statique.png>
-Package pdftex.def Info: courbe0_tab_statique.png  used on input line 238.
-(pdftex.def)             Requested size: 312.00119pt x 234.00906pt.
+Package pdftex.def Info: courbe0_tab_statique.png  used on input line 240.
+(pdftex.def)             Requested size: 377.62642pt x 283.2248pt.
 
-Overfull \hbox (35.7878pt too wide) in paragraph at lines 247--263
- [][] 
- []
 
-[11 <./courbe0_tab_statique.png (PNG copy)>]
-<courbe02_tab_statique.png, id=58, 481.8pt x 361.35pt>
+[12 <./courbe0_tab_statique.png (PNG copy)>]
+<courbe02_tab_statique.png, id=60, 481.8pt x 361.35pt>
 File: courbe02_tab_statique.png Graphic file (type png)
 <use courbe02_tab_statique.png>
-Package pdftex.def Info: courbe02_tab_statique.png  used on input line 269.
-(pdftex.def)             Requested size: 312.00119pt x 234.00906pt.
-
-Overfull \hbox (35.7878pt too wide) in paragraph at lines 278--294
- [][] 
- []
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-<courbefast_tab_statique.png, id=59, 481.8pt x 361.35pt>
+Package pdftex.def Info: courbe02_tab_statique.png  used on input line 271.
+(pdftex.def)             Requested size: 377.62642pt x 283.2248pt.
+<courbefast_tab_statique.png, id=61, 481.8pt x 361.35pt>
 File: courbefast_tab_statique.png Graphic file (type png)
 <use courbefast_tab_statique.png>
-Package pdftex.def Info: courbefast_tab_statique.png  used on input line 300.
-(pdftex.def)             Requested size: 312.00119pt x 234.00906pt.
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
+Package pdftex.def Info: courbefast_tab_statique.png  used on input line 302.
+(pdftex.def)             Requested size: 377.62642pt x 283.2248pt.
 
 
-Overfull \hbox (35.7878pt too wide) in paragraph at lines 309--325
- [][] 
+[13 <./courbe02_tab_statique.png (PNG copy)>]
+
+[14 <./courbefast_tab_statique.png (PNG copy)>]
+Overfull \hbox (11.67668pt too wide) in paragraph at lines 334--335
+[]\T1/cmr/bx/n/12 Contiguïté mé-moire et vec-to-ri-sa-tion : \T1/cmr/m/n/12 Con
+trai-re-ment au double poin-teur \T1/cmtt/m/n/12 int64_t**
  []
 
 
-LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[12 <./courbe02_tab_statique.png (PNG copy)>] [13 <./courbefast_tab_statique.pn
-g (PNG copy)>] [14] (./Rapport projet matrice vecteur ALI-MOUSSA Naim.aux)
+[15] (Rapport projet matrice vecteur ALI-MOUSSA Naim.aux)
  ***********
-LaTeX2e <2023-11-01> patch level 1
-L3 programming layer <2024-01-22>
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-03-26>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
  ) 
 Here is how much of TeX's memory you used:
- 3634 strings out of 476112
- 60973 string characters out of 5793311
- 1937975 words of memory out of 5000000
- 25640 multiletter control sequences out of 15000+600000
- 569103 words of font info for 59 fonts, out of 8000000 for 9000
- 36 hyphenation exceptions out of 8191
- 57i,9n,65p,720b,428s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </etudiants/nalimous232/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/e
-ccc1200.600pk> </etudiants/nalimous232/.texlive2023/texmf-var/fonts/pk/ljfour/j
-knappen/ec/ectt1440.600pk> </etudiants/nalimous232/.texlive2023/texmf-var/fonts
-/pk/ljfour/jknappen/ec/ecbx1440.600pk> </etudiants/nalimous232/.texlive2023/tex
-mf-var/fonts/pk/ljfour/jknappen/ec/ecti1200.600pk> </etudiants/nalimous232/.tex
-live2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </etudiants/nali
-mous232/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </et
-udiants/nalimous232/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1728
-.600pk> </etudiants/nalimous232/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen
-/ec/ecrm1200.600pk> </etudiants/nalimous232/.texlive2023/texmf-var/fonts/pk/ljf
-our/jknappen/ec/ecrm1440.600pk> </etudiants/nalimous232/.texlive2023/texmf-var/
-fonts/pk/ljfour/jknappen/ec/ecrm2074.600pk></usr/share/texlive/texmf-dist/fonts
-/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1
-/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
-/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+ 5444 strings out of 469959
+ 93762 string characters out of 5469834
+ 490708 words of memory out of 5000000
+ 32159 multiletter control sequences out of 15000+600000
+ 640514 words of font info for 70 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 59i,9n,67p,722b,385s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc
+1200.pk> <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
+0\ectt1440.pk> <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
+/dpi600\ecbx1440.pk> <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
+pen/ec/dpi600\ecti1200.pk> <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/ljfour
+/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\matig\AppData\Local\MiKTeX\fonts/pk/
+ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\matig\AppData\Local\MiKTeX\fon
+ts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\matig\AppData\Local\MiKT
+eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\matig\AppData\Loca
+l\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\matig\AppDat
+a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm2074.pk><C:/Users/matig/A
+ppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/User
+s/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb>
+<C:/Users/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
+r8.pfb><C:/Users/matig/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
 s/cm/cmsy10.pfb>
-Output written on "Rapport projet matrice vecteur ALI-MOUSSA Naim.pdf" (14 page
-s, 502925 bytes).
+Output written on "Rapport projet matrice vecteur ALI-MOUSSA Naim.pdf" (15 page
+s, 536259 bytes).
 PDF statistics:
- 391 PDF objects out of 1000 (max. 8388607)
- 85 compressed objects within 1 object stream
+ 415 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  46 words of extra memory for PDF output out of 10000 (max. 10000000)
 

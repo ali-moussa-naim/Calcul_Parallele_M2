@@ -6,9 +6,12 @@
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdint.h>
+#include <immintrin.h>
+#include <stddef.h>
+#include <time.h>
 
 #ifndef N
-#define N 5
+#define N 10
 #endif
 
 #define NTEST 1000

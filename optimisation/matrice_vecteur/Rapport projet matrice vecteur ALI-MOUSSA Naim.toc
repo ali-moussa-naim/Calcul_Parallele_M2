@@ -3,5 +3,6 @@
 \contentsline {section}{\numberline {2}Architecture du projet}{3}{}%
 \contentsline {section}{\numberline {3}Les représentations de matrice en séquentiel}{4}{}%
 \contentsline {subsection}{\numberline {3.1}Tableau à 1 dimension (\texttt {int64\_t*})}{4}{}%
-\contentsline {subsection}{\numberline {3.2}Tableau à 2 dimensions dynamique (\texttt {int64\_t**})}{7}{}%
-\contentsline {subsection}{\numberline {3.3}Tableau à 2 dimensions statique (\texttt {int64\_t[N][N]})}{11}{}%
+\contentsline {subsection}{\numberline {3.2}Tableau à 2 dimensions dynamique (\texttt {int64\_t**})}{8}{}%
+\contentsline {subsection}{\numberline {3.3}Tableau à 2 dimensions statique (\texttt {int64\_t[N][N]})}{12}{}%
+\contentsline {subsection}{\numberline {3.4}Conclusion sur le type à adopter pour l'approche AVX2}{15}{}%
