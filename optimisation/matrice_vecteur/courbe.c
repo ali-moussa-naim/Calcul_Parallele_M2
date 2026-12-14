@@ -140,3 +140,39 @@ void tracer_courbe_avx()
     snprintf(command, sizeof(command), "gnuplot -persist \"%s\" &", gnuname);
     system(command);
 }
+
+/*
+Fonction qui trace les 3 courbes de cycles CPU pour AVX-512
+*/
+void tracer_courbe_avx512()
+{
+    const char* gnuname = "plotingFile_avx512.txt";
+    char command[512];
+
+    FILE* f_plot = fopen(gnuname, "w");
+    if (f_plot == NULL)
+    {
+        fprintf(stderr, "Impossible de creer le fichier %s.\n", gnuname);
+        return;
+    }
+
+    fprintf(f_plot, "set title 'Comparaison des cycles CPU (Implementation AVX-512, int64_t)'\n");
+    fprintf(f_plot, "set xlabel 'Taille N'\n");
+    fprintf(f_plot, "set ylabel 'Cycles CPU (echelle log)'\n");
+    fprintf(f_plot, "set grid\n");
+    fprintf(f_plot, "set autoscale x\n");
+    fprintf(f_plot, "set logscale y\n");
+    fprintf(f_plot, "set key left top box\n");
+
+    // Tracé des 3 courbes AVX-512 depuis dataAVX512.txt
+    fprintf(f_plot,
+            "plot 'dataAVX512.txt' using 1:2 title 'Vecteur * Matrice (AVX-512)' with linespoints lc rgb 'red' lw 2 pt 7, "
+            "'dataAVX512.txt' using 1:3 title 'Matrice * Vecteur (AVX-512)' with linespoints lc rgb 'blue' lw 2 pt 5, "
+            "'dataAVX512.txt' using 1:4 title 'Matrice * Matrice (AVX-512)' with linespoints lc rgb 'green' lw 2 pt 9\n");
+
+    fclose(f_plot);
+
+    // Lancement affichage
+    snprintf(command, sizeof(command), "gnuplot -persist \"%s\" &", gnuname);
+    system(command);
+}

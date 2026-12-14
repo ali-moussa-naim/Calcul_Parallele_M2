@@ -277,6 +277,7 @@ int main()
     printf("Matrice * Vecteur = %.2f\n", cycles_mat_vec_avx);
     printf("Matrice * Matrice = %.2f\n", cycles_mat_mat_avx);
 
+    
     // Enregistrement des données dataAVX.txt 
     FILE* f_data = fopen("dataAVX.txt", "a");
     if (f_data != NULL)
@@ -294,6 +295,52 @@ int main()
     if (N == 256)
     {
         tracer_courbe_avx();
+    }
+    
+
+    int64_t* v2_avx512 = calloc(N, sizeof(int64_t));
+    int64_t* v3_avx512 = calloc(N, sizeof(int64_t));
+    int64_t* m3_avx512 = calloc(N * N, sizeof(int64_t));
+
+    vec_mat_avx512(v1, m1, v2_avx512);
+    mat_vec_avx512(m2, v2_avx512, v3_avx512);
+    mat_mat_avx512(m1, m2, m3_avx512);
+
+    int ok512 = 1;
+    ok512 &= verifier(v2_seq, v2_avx512, "Vecteur * Matrice (AVX-512)");
+    ok512 &= verifier(v3_seq, v3_avx512, "Matrice * Vecteur (AVX-512)");
+    ok512 &= verifier_2(m3_seq, m3_avx512, "Matrice * Matrice (AVX-512)");
+
+    if (ok512)
+    {
+        printf("[OK] N=%d : Resultats AVX-512 strictement identiques au sequentiel.\n", N);
+    }
+
+    double cycles_vec_mat_avx512 = mesure_vec_mat_avx512(v2_avx512, m3_avx512);
+    double cycles_mat_vec_avx512 = mesure_mat_vec_avx512(m3_avx512, v3_avx512);
+    double cycles_mat_mat_avx512 = mesure_mat_mat_avx512(m2, m3_avx512);
+
+    printf("Mesures des operations AVX-512:\n");
+    printf("Vecteur * Matrice = %.2f\n", cycles_vec_mat_avx512);
+    printf("Matrice * Vecteur = %.2f\n", cycles_mat_vec_avx512);
+    printf("Matrice * Matrice = %.2f\n", cycles_mat_mat_avx512);
+
+    // Enregistrement des données dataAVX512.txt
+    FILE* f_data512 = fopen("dataAVX512.txt", "a");
+    if (f_data512 != NULL)
+    {
+        fprintf(f_data512, "%d\t%.2f\t%.2f\t%.2f\n",
+                N, cycles_vec_mat_avx512, cycles_mat_vec_avx512, cycles_mat_mat_avx512);
+        fclose(f_data512);
+    }
+    else
+    {
+        fprintf(stderr, "Impossible d'ouvrir dataAVX512.txt en ecriture.\n");
+    }
+
+    if (N == 256)
+    {
+        tracer_courbe_avx512();
     }
 
     free(v1); free(m1); free(m2);

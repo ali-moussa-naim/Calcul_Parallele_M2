@@ -1,6 +1,6 @@
 # Variables
 CC = gcc
-CFLAGS = -Wall -Ofast -mavx2
+CFLAGS = -Wall -O0 -mavx2 -mavx512f -mavx512dq
 SOURCES = $(wildcard *.c)
 OBJECTS = $(SOURCES:.c=.o)
 HEADERS = $(wildcard *.h)
@@ -30,6 +30,7 @@ bench:
 # Test pour lancer plusieurs fois à la suite le programme en AVX2
 avx:
 	@> dataAVX.txt
+	@> dataAVX512.txt
 	@for n in $(SIZES); do \
 		$(CC) $(CFLAGS) -DN=$$n $(SOURCES) -o prog && \
 		./prog; \

@@ -49,23 +49,26 @@
 \@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Nombre moyen de cycles CPU pour \texttt  {int64\_t[N][N]} avec \texttt  {-Ofast}.}}{14}{}\protected@file@percent }
 \newlabel{tab:cycles_statique_fast}{{9}{14}{}{}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Conclusion sur le type à adopter pour l'approche AVX2}{15}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Comparaison en AVX2}{16}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Architecture et parallélisation SIMD}{16}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Compilation sans optimisation \texttt  {-O0}}{16}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Cycles CPU pour \textbf  {AVX2} avec \texttt  {-O0}.}}{16}{}\protected@file@percent }
-\newlabel{fig:courbe_avx_O0}{{10}{16}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Cycles CPU pour \textbf  {AVX2} avec \texttt  {-O0}.}}{17}{}\protected@file@percent }
+\newlabel{fig:courbe_avx_O0}{{10}{17}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Nombre moyen de cycles CPU pour l'implémentation AVX2 (\texttt  {int64\_t*}) avec \texttt  {-O0}.}}{17}{}\protected@file@percent }
 \newlabel{tab:cycles_avx_O0}{{10}{17}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Compilation avec optimisation \texttt  {-O2}}{18}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Cycles CPU pour \textbf  {AVX2} avec \texttt  {-O2}.}}{18}{}\protected@file@percent }
-\newlabel{fig:courbe_avx_O2}{{11}{18}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Nombre moyen de cycles CPU pour l'implémentation AVX2 (\texttt  {int64\_t*}) avec \texttt  {-O2}.}}{18}{}\protected@file@percent }
-\newlabel{tab:cycles_avx_O2}{{11}{18}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Compilation avec optimisation \texttt  {-Ofast}}{20}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Cycles CPU pour \textbf  {AVX2} avec \texttt  {-Ofast}.}}{20}{}\protected@file@percent }
-\newlabel{fig:courbe_avx_Ofast}{{12}{20}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Nombre moyen de cycles CPU pour l'implémentation AVX2 (\texttt  {int64\_t*}) avec \texttt  {-Ofast}.}}{20}{}\protected@file@percent }
-\newlabel{tab:cycles_avx_Ofast}{{12}{20}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Bilan comparatif : Séquentiel (\texttt  {int64\_t*}) vs AVX2}{21}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Comparaison des cycles CPU et facteur d'accélération (\textit  {Speedup}) à $N = 256$ (\texttt  {int64\_t*}).}}{21}{}\protected@file@percent }
-\newlabel{tab:speedup_final}{{13}{21}{}{}{}}
-\gdef \@abspage@last{21}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Compilation avec optimisation \texttt  {-O2}}{19}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Cycles CPU pour \textbf  {AVX2} avec \texttt  {-O2}.}}{19}{}\protected@file@percent }
+\newlabel{fig:courbe_avx_O2}{{11}{19}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Nombre moyen de cycles CPU pour l'implémentation AVX2 (\texttt  {int64\_t*}) avec \texttt  {-O2}.}}{19}{}\protected@file@percent }
+\newlabel{tab:cycles_avx_O2}{{11}{19}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Compilation avec optimisation \texttt  {-Ofast}}{21}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Cycles CPU pour \textbf  {AVX2} avec \texttt  {-Ofast}.}}{21}{}\protected@file@percent }
+\newlabel{fig:courbe_avx_Ofast}{{12}{21}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Nombre moyen de cycles CPU pour l'implémentation AVX2 (\texttt  {int64\_t*}) avec \texttt  {-Ofast}.}}{21}{}\protected@file@percent }
+\newlabel{tab:cycles_avx_Ofast}{{12}{21}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Comparaison en AVX512 sans optimisation \texttt  {-O0}}{23}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Compilation avec optimisation \texttt  {-O2}}{24}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Compilation avec optimisation \texttt  {-Ofast}}{25}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Bilan comparatif : Séquentiel (\texttt  {int64\_t*}) vs AVX}{26}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Comparaison des cycles CPU et facteur d'accélération (\textit  {Speedup}) à $N = 256$ (\texttt  {int64\_t*}).}}{26}{}\protected@file@percent }
+\newlabel{tab:speedup_final}{{13}{26}{}{}{}}
+\gdef \@abspage@last{26}

@@ -338,9 +338,17 @@ La comparaison des trois représentations en séquentiel conduit à retenir le t
 \end{itemize}
 
 \newpage
-\section{Comparaison en AVX2}
-Maintenant l'objectif est de comparer les performances de ces 3 opérations en AVX2.
-Pour cela nous allons procéder de la même manière, en observant les courbes ainsi que leur tableau de données pour les mêmes paramètres d'optimisation et nous conclurons pour chaque étape.
+\section{Architecture et parallélisation SIMD}
+
+Après avoir identifié la représentation mémoire la plus adaptée (\texttt{int64\_t*}), l'objectif est désormais d'exploiter le parallélisme de données offert par les extensions vectorielles \textbf{SIMD} (\textit{Single Instruction, Multiple Data}) des processeurs modernes x86-64, à savoir \textbf{AVX2} et \textbf{AVX-512}.
+\\
+Contrairement à une exécution scalaire classique où chaque instruction arithmétique traite un unique opérande à la fois, le modèle SIMD permet d'appliquer simultanément une même opération sur plusieurs données contiguës regroupées au sein de registres vectoriels larges :
+\begin{itemize}
+    \item \textbf{AVX2 (registres \texttt{YMM} de $256$~bits) :} permet de traiter simultanément des paquets de $4$ entiers de $64$~bits (\texttt{int64\_t}), offrant un facteur d'accélération théorique maximal de $4\times$.
+    \item \textbf{AVX-512 (registres \texttt{ZMM} de $512$~bits) :} double la largeur des registres vectoriels afin de manipuler $8$ entiers \texttt{int64\_t} en une seule instruction, portant le gain théorique maximal à $8\times$.
+\end{itemize}
+
+Pour évaluer concrètement l'apport de cette vectorisation explicite via les intrinsèques Intel (\texttt{<immintrin.h>}), nous appliquerons exactement le même protocole expérimental que pour l'approche séquentielle : les performances des trois opérations (\textit{Vecteur $\times$ Matrice}, \textit{Matrice $\times$ Vecteur} et \textit{Matrice $\times$ Matrice}) seront mesurées et analysées à travers leurs courbes et tableaux de cycles CPU pour les trois niveaux d'optimisation (\texttt{-O0}, \texttt{-O2} et \texttt{-Ofast}), avant de dresser un bilan comparatif global.
 
 \subsection{Compilation sans optimisation \texttt{-O0}}
 Voici la courbe ainsi que son tableau de données:
@@ -446,7 +454,19 @@ Voici la courbe ainsi que son tableau de données :
 
 \textbf{Analyse (\texttt{-Ofast}) :} Les performances obtenues avec \texttt{-Ofast} sont quasi identiques à celles observées en \texttt{-O2} ($31\,381$ contre $30\,852$~cycles pour \textbf{Vecteur $\times$ Matrice}, $33\,129$ contre $33\,556$~cycles pour \textbf{Matrice $\times$ Vecteur}, et $122{,}24 \times 10^6$ contre $121{,}52 \times 10^6$~cycles pour \textbf{Matrice $\times$ Matrice} à $N=256$). Ce plafond s'explique par deux raisons : d'une part, le code étant déjà explicitement vectorisé via des intrinsèques AVX2, l'auto-vectorisation supplémentaire apportée par \texttt{-Ofast} n'a plus de marge de manœuvre ; d'autre part, \texttt{-Ofast} relâche principalement les règles de conformité IEEE~754 sur les nombres flottants, sans effet sur l'arithmétique entière \texttt{int64\_t}.
 
-\subsection{Bilan comparatif : Séquentiel (\texttt{int64\_t*}) vs AVX2}
+\newpage
+\subsection{Comparaison en AVX512 sans optimisation \texttt{-O0}}
+Puis pour finir on va faire comparer les performances avec l'AVX512, qui à la différence de l'AVX2 gère des entiers de $512 bits$ au lieu de $256 bits$.
+
+
+\newpage
+\subsection{Compilation avec optimisation \texttt{-O2}}
+
+\newpage
+\subsection{Compilation avec optimisation \texttt{-Ofast}}
+
+\newpage
+\section{Bilan comparatif : Séquentiel (\texttt{int64\_t*}) vs AVX}
 Le tableau~\ref{tab:speedup_final} synthétise les gains obtenus par l'implémentation AVX2 face à la meilleure représentation séquentielle (\texttt{int64\_t*}) pour la taille $N = 256$.
 
 \begin{table}[H]
