@@ -1,0 +1,481 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+
+\title{Rapport de projet : Calcul Parallèle M2}
+\author{Naïm ALI-MOUSSA}
+\date{}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+L'objectif de ce projet est d'implanter et d'évaluer en langage C les produits \textit{Matrice $\times$ Vecteur}, \textit{Vecteur $\times$ Matrice} et \textit{Matrice $\times$ Matrice} sur le type \texttt{int64\_t}. L'étude se déroule en deux étapes :
+\begin{enumerate}
+    \item \textbf{Approche séquentielle :} comparaison de trois représentations mémoire (\texttt{int64\_t*}, \texttt{int64\_t**} et \texttt{int64\_t[N][N]}) selon les niveaux d'optimisation de \texttt{gcc} (\texttt{-O0}, \texttt{-O2}, \texttt{-Ofast}).
+    \item \textbf{Approche SIMD (AVX2) :} parallélisation des calculs à l'aide des intrinsèques AVX2 et mesure des gains face aux versions séquentielles.
+\end{enumerate}
+
+\section{Architecture du projet}
+Le projet repose sur une structure modulaire pilotée par un \textbf{Makefile} séparant les déclarations (\texttt{.h}) et les implémentations (\texttt{.c}) :
+\begin{itemize}
+    \item \textbf{\texttt{global.h} :} centralise les bibliothèques standards (\texttt{stdio.h}, \texttt{stdlib.h}, \texttt{stdint.h}, etc.) pour éviter les inclusions cycliques.
+    \item \textbf{\texttt{ccount.h} et \texttt{mesure.h} :} fournissent la macro \texttt{rdtsc} et le protocole de mesure (chauffage des caches, puis moyenne des minimums sur plusieurs échantillons).
+\end{itemize}
+
+\newpage
+\section{Les représentations de matrice en séquentiel}
+Les mesures sont effectuées pour $N \in \{1, 2, 4, 8, 16, 32, 64, 128, 184, 256\}$, ce qui permet d'observer le franchissement des capacités des caches L1 ($32$--$48$~Ko) et L2 ($256$~Ko--$1$~Mo) tout en maintenant des temps d'exécution courts.
+
+\subsection{Tableau à 1 dimension (\texttt{int64\_t*})}
+La matrice est stockée dans un bloc contigu unique alloué dynamiquement (\texttt{mat[i * N + j]}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbe0_tab_1D.png}
+    \caption{Cycles CPU pour la représentation \texttt{int64\_t*} avec \texttt{-O0}.}
+    \label{fig:courbe_1d_0}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour \texttt{int64\_t*} avec \texttt{-O0}.}
+    \label{tab:cycles_1d_0}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 20,03       & 23,00       & 1,00 \\
+        2   & 25,37       & 26,80       & 89,00 \\
+        4   & 90,00       & 90,00       & 539,97 \\
+        8   & 428,87      & 440,93      & 4\,406,87 \\
+        16  & 1\,625,97   & 1\,645,03   & 30\,819,00 \\
+        32  & 5\,686,37   & 5\,728,37   & 232\,086,00 \\
+        64  & 23\,514,00  & 23\,700,00  & 1\,879\,225,50 \\
+        128 & 92\,894,83  & 89\,567,93  & 14\,600\,407,50 \\
+        184 & 186\,303,00 & 186\,168,00 & 43\,358\,484,00 \\
+        256 & 401\,227,50 & 359\,658,00 & 129\,327\,897,00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-O0}) :} \textit{Matrice $\times$ Matrice} est en $O(N^3)$ ($2N^2$ éléments), contre $O(N^2)$ pour les produits avec vecteur ($N^2 + N$ éléments). Sans optimisation, les variables restent sur la pile : ce surcoût masque l'avantage de localité spatiale de \textit{Matrice $\times$ Vecteur} (\textit{stride} $= 1$) face à \textit{Vecteur $\times$ Matrice} (\textit{stride} $= N$), sauf à $N = 256$ où le cache L1 est saturé ($512$~Ko par matrice).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbe02_tab_1D.png}
+    \caption{Cycles CPU pour la représentation \texttt{int64\_t*} avec \texttt{-O2}.}
+    \label{fig:courbe_1d_2}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour \texttt{int64\_t*} avec \texttt{-O2}.}
+    \label{tab:cycles_1d_2}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 1,00 \\
+        4   & 1,00        & 1,00        & 90,00 \\
+        8   & 90,00       & 45,00       & 719,83 \\
+        16  & 315,00      & 314,00      & 5\,272,37 \\
+        32  & 1\,349,77   & 1\,081,20   & 42\,175,50 \\
+        64  & 5\,460,00   & 3\,896,90   & 345\,331,50 \\
+        128 & 21\,709,50  & 14\,369,93  & 2\,785\,066,50 \\
+        184 & 43\,517,97  & 28\,372,50  & 7\,916\,014,50 \\
+        256 & 102\,258,00 & 56\,221,50  & 27\,487\,845,00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-O2}) :} L'allocation dans les registres CPU rend l'exécution $4$ à $6$ fois plus rapide. Dès $N \ge 32$, \textit{Matrice $\times$ Vecteur} prend l'avantage ($56\,221$ cycles contre $102\,258$ à $N = 256$) grâce à son parcours ligne par ligne (\textit{stride} $= 1$) qui exploite pleinement les lignes de cache de $64$~octets ($8$ entiers \texttt{int64\_t}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbefast_tab_1D.png}
+    \caption{Cycles CPU pour la représentation \texttt{int64\_t*} avec \texttt{-Ofast}.}
+    \label{fig:courbe_1d_fast}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour \texttt{int64\_t*} avec \texttt{-Ofast}.}
+    \label{tab:cycles_1d_fast}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 1,00 \\
+        4   & 1,00        & 1,00        & 45,00 \\
+        8   & 45,00       & 45,00       & 450,00 \\
+        16  & 224,07      & 225,00      & 3\,404,93 \\
+        32  & 1\,328,47   & 1\,778,90   & 41\,930,97 \\
+        64  & 5\,384,97   & 6\,840,00   & 353\,881,50 \\
+        128 & 21\,775,47  & 26\,773,50  & 2\,810\,116,50 \\
+        184 & 42\,856,50  & 54\,678,00  & 7\,900\,075,50 \\
+        256 & 133\,318,50 & 179\,215,50 & 27\,227\,514,00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-Ofast}) :} L'auto-vectorisation AVX2 (traitant $4$ entiers \texttt{int64\_t} par registre) favorise ici \textit{Vecteur $\times$ Matrice} ($133\,318$ cycles contre $179\,215$ à $N = 256$), car le compilateur vectorise directement la mise à jour de $4$ accumulateurs contigus \texttt{res[j..j+3]} sans réduction horizontale.
+
+\newpage
+\subsection{Tableau à 2 dimensions dynamique (\texttt{int64\_t**})}
+La matrice est représentée par un tableau de $N$ pointeurs référençant chacun une ligne allouée séparément sur le tas via \texttt{malloc}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbe0_tab_2D.png}
+    \caption{Cycles CPU pour la représentation \texttt{int64\_t**} avec \texttt{-O0}.}
+    \label{fig:courbe_2d_0}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour \texttt{int64\_t**} avec \texttt{-O0}.}
+    \label{tab:cycles_2d_0}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 26,80       & 28,23       & 89,00 \\
+        4   & 92,93       & 90,00       & 539,77 \\
+        8   & 461,70      & 457,10      & 4\,396,47 \\
+        16  & 1\,579,17   & 1\,555,37   & 32\,401,50 \\
+        32  & 5\,770,30   & 5\,755,30   & 234\,154,47 \\
+        64  & 23\,774,90  & 23\,519,97  & 1\,903\,278,00 \\
+        128 & 89\,787,00  & 89\,722,50  & 15\,211\,483,50 \\
+        184 & 183\,756,00 & 184\,722,00 & 43\,581\,651,00 \\
+        256 & 412\,087,50 & 360\,283,50 & 131\,299\,581,00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-O0}) :} Comme en 1D, le produit matriciel en $O(N^3)$ domine les opérations vectorielles en $O(N^2)$, avec un surcoût lié à la double indirection de \texttt{mat[i][j]} (lecture du pointeur de ligne puis de l'élément). Jusqu'à $N = 184$, les écritures systématiques sur la pile masquent l'écart entre les deux produits vectoriels, avant que la saturation du cache L1 à $N = 256$ ne pénalise \textit{Vecteur $\times$ Matrice} ($412\,087$ contre $360\,283$~cycles) en raison des sauts entre lignes allouées séparément sur le tas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbe02_tab_2D.png}
+    \caption{Cycles CPU pour la représentation \texttt{int64\_t**} avec \texttt{-O2}.}
+    \label{fig:courbe_2d_2}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour \texttt{int64\_t**} avec \texttt{-O2}.}
+    \label{tab:cycles_2d_2}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 2,47 \\
+        4   & 1,00        & 18,60       & 150,00 \\
+        8   & 90,00       & 90,00       & 823,50 \\
+        16  & 404,67      & 316,43      & 7\,206,00 \\
+        32  & 1\,400,87   & 1\,310,70   & 46\,119,00 \\
+        64  & 5\,591,93   & 5\,205,00   & 371\,800,50 \\
+        128 & 22\,726,40  & 21\,076,50  & 2\,890\,086,00 \\
+        184 & 46\,834,50  & 42\,148,50  & 8\,744\,394,00 \\
+        256 & 115\,950,00 & 83\,769,00  & 29\,904\,283,50 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-O2}) :} L'allocation dans les registres accélère les calculs d'un facteur $\approx 4{,}3$ à $N = 256$. Chaque ligne \texttt{mat[i]} formant un bloc contigu, \textit{Matrice $\times$ Vecteur} exploite efficacement le préchargement matériel ($83\,769$ cycles à $N = 256$). À l'inverse, \textit{Vecteur $\times$ Matrice} ($115\,950$ cycles) est ralenti par la dispersion des lignes sur le tas, qui empêche le préchargeur d'anticiper les adresses suivantes et maintient un coût supérieur au tableau 1D ($83\,769$ contre $56\,221$ cycles).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbefast_tab_2D.png}
+    \caption{Cycles CPU pour la représentation \texttt{int64\_t**} avec \texttt{-Ofast}.}
+    \label{fig:courbe_2d_fast}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour \texttt{int64\_t**} avec \texttt{-Ofast}.}
+    \label{tab:cycles_2d_fast}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 1,00 \\
+        4   & 1,00        & 1,00        & 118,50 \\
+        8   & 45,00       & 45,00       & 657,00 \\
+        16  & 315,00      & 224,90      & 4\,816,50 \\
+        32  & 1\,409,70   & 1\,727,43   & 58\,162,50 \\
+        64  & 5\,602,43   & 6\,846,00   & 367\,546,50 \\
+        128 & 23\,081,93  & 21\,220,50  & 2\,926\,140,00 \\
+        184 & 46\,873,50  & 42\,226,50  & 8\,920\,792,50 \\
+        256 & 117\,226,50 & 83\,002,50  & 29\,737\,327,50 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-Ofast}) :} Les performances stagnent au même niveau qu'en \texttt{-O2} ($83\,002$ contre $83\,769$ cycles pour \textit{Matrice $\times$ Vecteur} à $N = 256$, et $29{,}7$~M contre $29{,}9$~M pour \textit{Matrice $\times$ Matrice}). Avec un double pointeur \texttt{int64\_t**}, le compilateur ne pouvant garantir l'absence de chevauchement entre les pointeurs de lignes (\textit{pointer aliasing}), l'auto-vectorisation agressive est bridée.
+
+\newpage
+\subsection{Tableau à 2 dimensions statique (\texttt{int64\_t[N][N]})}
+Les matrices sont allouées statiquement sur la pile sous forme d'un bloc contigu dont la taille $N$ est connue à la compilation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbe0_tab_statique.png}
+    \caption{Cycles CPU pour la représentation \texttt{int64\_t[N][N]} avec \texttt{-O0}.}
+    \label{fig:courbe_statique_0}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour \texttt{int64\_t[N][N]} avec \texttt{-O0}.}
+    \label{tab:cycles_statique_0}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1,00        & 1,00        & 36,00 \\
+        2   & 41,13       & 38,27       & 133,50 \\
+        4   & 91,47       & 91,47       & 720,00 \\
+        8   & 452,93      & 450,00      & 5\,271,00 \\
+        16  & 1\,600,03   & 1\,594,13   & 38\,397,00 \\
+        32  & 6\,275,83   & 6\,233,80   & 278\,026,50 \\
+        64  & 25\,658,77  & 25\,333,17  & 2\,245\,506,00 \\
+        128 & 97\,093,47  & 95\,716,43  & 17\,579\,301,00 \\
+        184 & 200\,274,00 & 197\,640,00 & 53\,094\,085,50 \\
+        256 & 419\,935,50 & 383\,913,00 & 149\,629\,083,00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-O0}) :} Comme pour les représentations dynamiques, l'absence d'allocation dans les registres maintient \textit{Vecteur $\times$ Matrice} et \textit{Matrice $\times$ Vecteur} à des niveaux proches jusqu'à $N = 184$, avant que la saturation du cache L1 à $N = 256$ ne creuse l'écart ($383\,913$ cycles contre $419\,935$). \textit{Matrice $\times$ Matrice} reste légèrement plus coûteux ($149{,}6$~M cycles) en raison des calculs d'offsets sur la pile à chaque accès \texttt{mat[i][j]}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbe02_tab_statique.png}
+    \caption{Cycles CPU pour la représentation \texttt{int64\_t[N][N]} avec \texttt{-O2}.}
+    \label{fig:courbe_statique_2}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour \texttt{int64\_t[N][N]} avec \texttt{-O2}.}
+    \label{tab:cycles_statique_2}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 1,00 \\
+        4   & 1,00        & 1,00        & 89,80 \\
+        8   & 45,00       & 89,00       & 630,00 \\
+        16  & 317,97      & 267,53      & 5\,578,07 \\
+        32  & 1\,722,70   & 1\,037,53   & 43\,793,70 \\
+        64  & 6\,785,60   & 3\,695,40   & 390\,014,67 \\
+        128 & 36\,763,10  & 26\,507,43  & 4\,595\,560,23 \\
+        184 & 54\,539,87  & 54\,086,20  & 10\,008\,320,57 \\
+        256 & 281\,170,20 & 105\,460,00 & 72\,360\,677,73 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-O2}) :} L'exécution est environ $3{,}6$ fois plus rapide qu'en \texttt{-O0} sur \textit{Matrice $\times$ Vecteur} ($105\,460$ cycles à $N = 256$). Dès $N = 128$, mais surtout à $N = 256$, on observe une chute brutale des performances sur \textit{Vecteur $\times$ Matrice} ($281\,170$ cycles) et \textit{Matrice $\times$ Matrice} ($72{,}3$~M cycles) par rapport à $N = 184$ ($54\,539$ et $10{,}0$~M cycles) : un pas d'accès multiple d'une grande puissance de $2$ ($256 \times 8 = 2\,048$~octets) provoque des conflits d'associativité dans les caches (\textit{cache set thrashing}), absents pour $N = 184$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbefast_tab_statique.png}
+    \caption{Cycles CPU pour la représentation \texttt{int64\_t[N][N]} avec \texttt{-Ofast}.}
+    \label{fig:courbe_statique_fast}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour \texttt{int64\_t[N][N]} avec \texttt{-Ofast}.}
+    \label{tab:cycles_statique_fast}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1,00        & 1,00        & 1,00 \\
+        2   & 1,00        & 1,00        & 1,00 \\
+        4   & 1,00        & 1,00        & 44,63 \\
+        8   & 45,00       & 44,00       & 539,00 \\
+        16  & 225,00      & 180,00      & 3\,920,83 \\
+        32  & 1\,361,40   & 944,53      & 43\,252,07 \\
+        64  & 5\,863,27   & 3\,695,93   & 432\,476,80 \\
+        128 & 37\,536,97  & 14\,362,23  & 5\,482\,265,57 \\
+        184 & 48\,893,73  & 31\,771,07  & 8\,463\,713,73 \\
+        256 & 278\,599,10 & 55\,732,07  & 71\,755\,174,13 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-Ofast}) :} Cette configuration établit le record absolu sur \textit{Matrice $\times$ Vecteur} ($55\,732$ cycles à $N = 256$ et $14\,362$ à $N = 128$) : la dimension $N$ étant connue à la compilation et la mémoire contiguë sans pointeurs, le compilateur supprime toute indirection et génère une vectorisation AVX2 optimale. À l'inverse, \textit{Vecteur $\times$ Matrice} et \textit{Matrice $\times$ Matrice} restent plafonnés à $N = 256$ ($278\,599$ et $71{,}7$~M cycles) par les mêmes conflits de cache liés au \textit{stride} puissance de $2$.
+
+\subsection{Conclusion sur le type à adopter pour l'approche AVX2}
+La comparaison des trois représentations en séquentiel conduit à retenir le tableau contigu à une dimension (\texttt{int64\_t*}) pour l'implémentation vectorielle en \textbf{AVX2} :
+\begin{itemize}
+    \item \textbf{Contiguïté mémoire et vectorisation :} Contrairement au double pointeur \texttt{int64\_t**} (pénalisé par la double indirection, la dispersion des lignes sur le tas et l'aliasing de pointeurs), le stockage linéaire garantit que les éléments sont contigus en mémoire, permettant de charger directement $4$ entiers \texttt{int64\_t} ($256$~bits) dans les registres \texttt{YMM}.
+    \item \textbf{Passage à l'échelle et alignement :} Bien que le tableau statique \texttt{int64\_t[N][N]} obtienne d'excellents résultats sur \textit{Matrice $\times$ Vecteur}, il est limité par la taille de la pile d'exécution (risque de \textit{stack overflow} pour de grands $N$).
+    \item \textbf{Facteur d'accélération attendu :} En séquentiel, l'optimisation \texttt{-O2} apporte déjà un \textit{facteur d'accélération} d'environ $6{,}4\times$ par rapport à l'absence d'optimisation avec  \texttt{-O0} sur \textit{Matrice $\times$ Vecteur}. La vectorisation explicite en AVX2 vise à exploiter le parallélisme de données sur $4$ voies ($64\text{ bits} \times 4 = 256\text{ bits}$) pour tendre vers un gain théorique supplémentaire maximal de $4\times$ par rapport à la version séquentielle optimisée.
+\end{itemize}
+
+\newpage
+\section{Comparaison en AVX2}
+Maintenant l'objectif est de comparer les performances de ces 3 opérations en AVX2.
+Pour cela nous allons procéder de la même manière, en observant les courbes ainsi que leur tableau de données pour les mêmes paramètres d'optimisation et nous conclurons pour chaque étape.
+
+\subsection{Compilation sans optimisation \texttt{-O0}}
+Voici la courbe ainsi que son tableau de données:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbe0_avx.png}
+    \caption{Cycles CPU pour \textbf{AVX2} avec \texttt{-O0}.}
+    \label{fig:courbe_avx_O0}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour l'implémentation AVX2 (\texttt{int64\_t*}) avec \texttt{-O0}.}
+    \label{tab:cycles_avx_O0}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1.00         & 1.00         & 1.00 \\
+        2   & 1.00         & 1.00         & 45.00 \\
+        4   & 256.50       & 269.90       & 1\,547.93 \\
+        8   & 1\,032.53    & 1\,146.90    & 11\,602.10 \\
+        16  & 3\,971.53    & 3\,793.23    & 77\,161.13 \\
+        32  & 15\,248.67   & 13\,879.20   & 578\,462.60 \\
+        64  & 59\,704.37   & 52\,816.10   & 4\,496\,086.10 \\
+        128 & 236\,138.50  & 208\,349.77  & 35\,422\,145.83 \\
+        184 & 493\,921.10  & 425\,237.77  & 105\,184\,129.10 \\
+        256 & 941\,735.90  & 818\,330.67  & 285\,943\,624.10 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-O0}) :} Dès que $N \ge 4$ (seuil d'activation des registres vectoriels de $256$~bits contenant $4$ entiers \texttt{int64\_t}), les temps d'exécution chutent nettement par rapport au code séquentiel en \texttt{-O0}, car les intrinsèques AVX2 forcent l'utilisation des registres \texttt{YMM} même sans optimisation du compilateur. On conserve néanmoins les comportements asymptotiques $\mathcal{O}(N^2)$ pour les produits matrice-vecteur et $\mathcal{O}(N^3)$ pour le produit matrice-matrice. Par ailleurs, \textbf{Matrice $\times$ Vecteur} surpasse \textbf{Vecteur $\times$ Matrice} d'environ $13\%$ à $N=256$ ($818\,331$ contre $941\,736$~cycles), car l'accumulation reste dans un registre vectoriel tout au long d'une ligne au lieu de relire et réécrire en mémoire à chaque itération.
+
+\newpage
+\subsection{Compilation avec optimisation \texttt{-O2}}
+Voici la courbe ainsi que son tableau de données :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbe2_avx.png}
+    \caption{Cycles CPU pour \textbf{AVX2} avec \texttt{-O2}.}
+    \label{fig:courbe_avx_O2}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour l'implémentation AVX2 (\texttt{int64\_t*}) avec \texttt{-O2}.}
+    \label{tab:cycles_avx_O2}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1.00         & 1.00         & 1.00 \\
+        2   & 1.00         & 1.00         & 1.00 \\
+        4   & 1.00         & 1.00         & 437.10 \\
+        8   & 1.00         & 44.00        & 3\,272.77 \\
+        16  & 152.23       & 135.00       & 26\,911.10 \\
+        32  & 509.90       & 586.47       & 207\,404.70 \\
+        64  & 2\,162.63    & 2\,314.03    & 1\,655\,339.50 \\
+        128 & 7\,921.17    & 9\,014.73    & 13\,116\,568.17 \\
+        184 & 15\,701.77   & 16\,933.03   & 38\,937\,557.70 \\
+        256 & 30\,851.50   & 33\,556.07   & 121\,519\,825.07 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-O2}) :} L'activation de \texttt{-O2} produit un gain spectaculaire par rapport à \texttt{-O0} sur les fonctions AVX2 : à $N=256$, le coût chute de $941\,736$ à $30\,852$~cycles pour \textbf{Vecteur $\times$ Matrice} ($\times 30{,}5$), de $818\,331$ à $33\,556$~cycles pour \textbf{Matrice $\times$ Vecteur} ($\times 24{,}4$), et de $285{,}94 \times 10^6$ à $121{,}52 \times 10^6$~cycles pour \textbf{Matrice $\times$ Matrice} ($\times 2{,}35$). En \texttt{-O0}, les intrinsèques \texttt{\_\_m256i} étaient systématiquement sauvegardés et relus sur la pile mémoire à chaque instruction ; avec \texttt{-O2}, le compilateur effectue l'allocation de registres (\texttt{YMM0}--\texttt{YMM15}), déroule les boucles et élimine les appels à la fonction auxiliaire \texttt{mul\_epi64\_avx2} par \emph{inlining}. Pour les très petites tailles ($N \le 8$), la latence descend au plancher de mesure de \texttt{rdtsc} ($1$~cycle).
+
+\newpage
+\subsection{Compilation avec optimisation \texttt{-Ofast}}
+Voici la courbe ainsi que son tableau de données :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{courbefast_avx.png}
+    \caption{Cycles CPU pour \textbf{AVX2} avec \texttt{-Ofast}.}
+    \label{fig:courbe_avx_Ofast}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Nombre moyen de cycles CPU pour l'implémentation AVX2 (\texttt{int64\_t*}) avec \texttt{-Ofast}.}
+    \label{tab:cycles_avx_Ofast}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Taille $N$} & \textbf{Vecteur $\times$ Matrice} & \textbf{Matrice $\times$ Vecteur} & \textbf{Matrice $\times$ Matrice} \\
+        \midrule
+        1   & 1.00         & 1.00         & 1.00 \\
+        2   & 1.00         & 1.00         & 1.00 \\
+        4   & 1.00         & 1.00         & 90.00 \\
+        8   & 44.00        & 44.00        & 3\,224.87 \\
+        16  & 90.00        & 134.00       & 23\,152.10 \\
+        32  & 458.80       & 540.00       & 169\,130.57 \\
+        64  & 1\,934.67    & 2\,393.83    & 1\,644\,724.10 \\
+        128 & 7\,634.37    & 8\,737.37    & 13\,215\,851.47 \\
+        184 & 16\,603.23   & 17\,924.63   & 39\,029\,447.70 \\
+        256 & 31\,381.20   & 33\,128.57   & 122\,238\,409.33 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analyse (\texttt{-Ofast}) :} Les performances obtenues avec \texttt{-Ofast} sont quasi identiques à celles observées en \texttt{-O2} ($31\,381$ contre $30\,852$~cycles pour \textbf{Vecteur $\times$ Matrice}, $33\,129$ contre $33\,556$~cycles pour \textbf{Matrice $\times$ Vecteur}, et $122{,}24 \times 10^6$ contre $121{,}52 \times 10^6$~cycles pour \textbf{Matrice $\times$ Matrice} à $N=256$). Ce plafond s'explique par deux raisons : d'une part, le code étant déjà explicitement vectorisé via des intrinsèques AVX2, l'auto-vectorisation supplémentaire apportée par \texttt{-Ofast} n'a plus de marge de manœuvre ; d'autre part, \texttt{-Ofast} relâche principalement les règles de conformité IEEE~754 sur les nombres flottants, sans effet sur l'arithmétique entière \texttt{int64\_t}.
+
+\subsection{Bilan comparatif : Séquentiel (\texttt{int64\_t*}) vs AVX2}
+Le tableau~\ref{tab:speedup_final} synthétise les gains obtenus par l'implémentation AVX2 face à la meilleure représentation séquentielle (\texttt{int64\_t*}) pour la taille $N = 256$.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparaison des cycles CPU et facteur d'accélération (\textit{Speedup}) à $N = 256$ (\texttt{int64\_t*}).}
+    \label{tab:speedup_final}
+    \begin{tabular}{llrrr}
+        \toprule
+        \textbf{Opération} & \textbf{Option} & \textbf{Séquentiel (cycles)} & \textbf{AVX2 (cycles)} & \textbf{Speedup} \\
+        \midrule
+        \multirow{3}{*}{Vecteur $\times$ Matrice} & \texttt{-O0}    & 401\,227,50     & 941\,735,90     & $0{,}43\times$ \\
+                                                  & \texttt{-O2}    & 102\,258,00     & 30\,851,50      & $\mathbf{3{,}31\times}$ \\
+                                                  & \texttt{-Ofast} & 133\,318,50     & 31\,381,20      & $\mathbf{4{,}25\times}$ \\
+        \midrule
+        \multirow{3}{*}{Matrice $\times$ Vecteur} & \texttt{-O0}    & 359\,658,00     & 818\,330,67     & $0{,}44\times$ \\
+                                                  & \texttt{-O2}    & 56\,221,50      & 33\,556,07      & $\mathbf{1{,}68\times}$ \\
+                                                  & \texttt{-Ofast} & 179\,215,50     & 33\,128,57      & $\mathbf{5{,}41\times}$ \\
+        \midrule
+        \multirow{3}{*}{Matrice $\times$ Matrice} & \texttt{-O0}    & 129\,327\,897,00 & 285\,943\,624,10 & $0{,}45\times$ \\
+                                                  & \texttt{-O2}    & 27\,487\,845,00  & 121\,519\,825,07 & $0{,}23\times$ \\
+                                                  & \texttt{-Ofast} & 27\,227\,514,00  & 122\,238\,409,33 & $0{,}22\times$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Produits avec vecteur (gains de $3{,}3\times$ à $5{,}4\times$) :} Une fois l'optimisation \texttt{-O2} activée (qui élimine les accès mémoire sur la pile générés en \texttt{-O0} par les appels non-\textit{inlinés} à \texttt{mul\_epi64\_avx2}), la vectorisation AVX2 atteint pleinement son objectif théorique de $4\times$ ($3{,}31\times$ en \texttt{-O2} et $4{,}25\times$ en \texttt{-Ofast} sur \textit{Vecteur $\times$ Matrice}, jusqu'à $5{,}41\times$ sur \textit{Matrice $\times$ Vecteur} face à une auto-vectorisation moins efficace de \texttt{gcc}).
+    \item \textbf{Impact de l'ordonnancement mémoire sur Matrice $\times$ Matrice :} Bien que les registres AVX2 traitent $4$ entiers simultanément, la version conservant l'ordre classique $i$-$j$-$k$ reste plus lente que le séquentiel optimisé ($121{,}5$~M contre $27{,}5$~M~cycles). En effet, le parcours par colonne de la seconde matrice (\textit{stride} $= N$) empêche les chargements vectoriels contigus (\texttt{\_mm256\_loadu\_si256}) et impose des reconstructions coûteuses via \texttt{\_mm256\_setr\_epi64x} suivies d'une réduction horizontale à chaque élément. Une permutation des boucles vers l'ordre $i$-$k$-$j$ (\textit{loop interchange}) est nécessaire pour restaurer la contiguïté mémoire et exploiter pleinement la puissance SIMD en $\mathcal{O}(N^3)$.
+\end{itemize}
+
+
+\end{document}

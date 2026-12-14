@@ -1,0 +1,13 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}Introduction}{3}{}%
+\contentsline {section}{\numberline {2}Architecture du projet}{3}{}%
+\contentsline {section}{\numberline {3}Les représentations de matrice en séquentiel}{4}{}%
+\contentsline {subsection}{\numberline {3.1}Tableau à 1 dimension (\texttt {int64\_t*})}{4}{}%
+\contentsline {subsection}{\numberline {3.2}Tableau à 2 dimensions dynamique (\texttt {int64\_t**})}{8}{}%
+\contentsline {subsection}{\numberline {3.3}Tableau à 2 dimensions statique (\texttt {int64\_t[N][N]})}{12}{}%
+\contentsline {subsection}{\numberline {3.4}Conclusion sur le type à adopter pour l'approche AVX2}{15}{}%
+\contentsline {section}{\numberline {4}Comparaison en AVX2}{16}{}%
+\contentsline {subsection}{\numberline {4.1}Compilation sans optimisation \texttt {-O0}}{16}{}%
+\contentsline {subsection}{\numberline {4.2}Compilation avec optimisation \texttt {-O2}}{18}{}%
+\contentsline {subsection}{\numberline {4.3}Compilation avec optimisation \texttt {-Ofast}}{20}{}%
+\contentsline {subsection}{\numberline {4.4}Bilan comparatif : Séquentiel (\texttt {int64\_t*}) vs AVX2}{21}{}%
